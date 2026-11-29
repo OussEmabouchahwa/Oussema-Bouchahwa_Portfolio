@@ -4,8 +4,46 @@ const GITHUB = "https://github.com/OussEmabouchahwa";
 
 export const projects: Project[] = [
   {
-    id: "gmail-ai-assistant",
+    id: "clinic-whatsapp-assistant",
     index: "P/01",
+    title: "WhatsApp clinic assistant (demo)",
+    meta: ["AI agent", "Demo", "Derja · French · Arabic"],
+    text: "A demo of a WhatsApp assistant for a doctor's office. Patients book, move or cancel appointments in Derja, French or Arabic, by text or voice. The doctor gets a morning briefing and gives orders in plain words. The agenda, reminders and alerts run in the demo code; the chat replies are scripted, and it is not connected to a real WhatsApp number or agenda yet.",
+    facts: [
+      {
+        value: "3",
+        label: "languages: Derja, French and Arabic, written or spoken",
+      },
+      {
+        value: "4",
+        label: "flows: booking, reminders, doctor's orders and emergencies",
+      },
+      {
+        value: "190",
+        label: "on an emergency the patient is told to call the SAMU and the doctor is alerted at once. No medical advice, ever",
+      },
+    ],
+    tags: ["AI agents", "Conversation design", "Scheduling", "Safety rules"],
+    link: {
+      label: "See BO Studio ↗",
+      href: "https://oussemabouchahwa.github.io/bo-studio/",
+    },
+    screenBar: {
+      file: "Cabinet Dr Demo / agenda",
+      status: "demo · sample patients",
+    },
+    featured: true,
+    media: {
+      kind: "image",
+      file: "assets/projects/clinic-assistant.jpg",
+      hint: "Drop clinic-assistant.jpg · 1600×1000",
+      ratio: "16/10",
+      alt: "Clinic assistant demo: patient chat, shared agenda and the doctor's private thread",
+    },
+  },
+  {
+    id: "gmail-ai-assistant",
+    index: "P/02",
     title: "Gmail AI Assistant",
     meta: ["Automation", "Google Apps Script", "Gemini", "Telegram"],
     text: "A serverless AI agent that reads Gmail, uses Gemini to pick out the emails that matter and sends a digest on Telegram in Tunisian Derja. Email content is treated as untrusted data, and it falls back to a plain list if Gemini fails.",
@@ -32,18 +70,17 @@ export const projects: Project[] = [
       file: "Gmail-AI-Assistant / Code.gs",
       status: "polling Telegram every minute",
     },
-    featured: true,
     media: {
       kind: "image",
       file: "assets/projects/gmail-ai-assistant.jpg",
       hint: "Drop gmail-ai-assistant.jpg · 1600×1000",
       ratio: "16/10",
-      alt: "Google Apps Script editor showing the Gmail AI Assistant digest function",
+      alt: "Gmail AI Assistant: Apps Script digest code next to the Telegram digest, email content hidden",
     },
   },
   {
     id: "automated-weather-bot",
-    index: "P/02",
+    index: "P/03",
     title: "Automated weather bot",
     meta: ["Automation"],
     text: "An n8n workflow connected to a weather API that fetches and sends forecasts on its own. Built in two weeks and shared on LinkedIn.",
@@ -62,7 +99,7 @@ export const projects: Project[] = [
   },
   {
     id: "lampeonline",
-    index: "P/03",
+    index: "P/04",
     title: "LampeOnline",
     meta: ["E-commerce", "3D"],
     text: "A lighting e-commerce store for Tunisia (prices in TND) with an interactive 3D showroom, a product viewer with live colour-temperature control, wishlist, slide-over cart and a checkout with cash on delivery.",
@@ -81,7 +118,7 @@ export const projects: Project[] = [
   },
   {
     id: "antigravity-kit-builder",
-    index: "P/04",
+    index: "P/05",
     title: "Antigravity Kit Builder",
     meta: ["Developer tooling", "Python", "Playwright", "Mermaid"],
     text: "A reusable AI-agent skill that turns a project brief into a complete, verified kit for an AI coding IDE: master prompt, README, design system, architecture with decision records, security model, rules and workflows.",

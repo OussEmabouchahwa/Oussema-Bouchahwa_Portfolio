@@ -31,7 +31,7 @@ Every word on the site comes from here. If something is missing, leave a visible
 ## Sections and timecodes
 | Id | Timecode | Track | Title (italic word) | Right note |
 | --- | --- | --- | --- | --- |
-| work | 00:01:00:00 | V1 | Things I *built* | 4 projects · more on GitHub ↗ |
+| work | 00:01:00:00 | V1 | Things I *built* | 5 projects · more on GitHub ↗ |
 | media | 00:02:00:00 | V2 | Video, posters *& stills* | Premiere Pro · After Effects · Photoshop |
 | experience | 00:03:00:00 | V3 | Time on the *job* | ~1.5 years across 3 companies |
 | stack | 00:04:00:00 | – | Tools I *reach for* | Grouped by where they sit |
@@ -39,7 +39,17 @@ Every word on the site comes from here. If something is missing, leave a visible
 | contact | 00:06:00:00 | – | Let's make something that *ships.* | – |
 
 ## Projects (order: automation first)
-### P/01 Gmail AI Assistant (feature)
+### P/01 WhatsApp clinic assistant (demo, feature)
+- Meta: AI agent · Demo · Derja · French · Arabic
+- Text: "A demo of a WhatsApp assistant for a doctor's office. Patients book, move or cancel appointments in Derja, French or Arabic, by text or voice. The doctor gets a morning briefing and gives orders in plain words. The agenda, reminders and alerts run in the demo code; the chat replies are scripted, and it is not connected to a real WhatsApp number or agenda yet."
+- Wording rule: always say "demo"; never claim it runs for a real clinic.
+- Facts: **3** languages · **4** flows (booking, reminders, doctor's orders, emergencies) · **190** emergencies go to the SAMU and the doctor is alerted, no medical advice
+- Tags: AI agents, Conversation design, Scheduling, Safety rules
+- Link: https://oussemabouchahwa.github.io/bo-studio/ ("See BO Studio ↗"). The demo artifact itself is private.
+- Screen bar: "Cabinet Dr Demo / agenda" · "demo · sample patients"
+- Known gap (from the demo report): blocking a slot that has appointments says other times are proposed, but nothing is sent.
+
+### P/02 Gmail AI Assistant
 - Meta: Automation · Google Apps Script · Gemini · Telegram
 - Text: "A serverless AI agent that reads Gmail, uses Gemini to pick out the emails that matter and sends a digest on Telegram in Tunisian Derja. Email content is treated as untrusted data, and it falls back to a plain list if Gemini fails."
 - Facts (from the repo README): **3** urgency levels · **6** Telegram commands · **7 AM** daily digest, Tunisia time
@@ -47,19 +57,19 @@ Every word on the site comes from here. If something is missing, leave a visible
 - Link: https://github.com/OussEmabouchahwa/Gmail-AI-Assistant ("Read the code ↗")
 - Screen bar: "Gmail-AI-Assistant / Code.gs" · "polling Telegram every minute"
 
-### P/02 Automated weather bot
+### P/03 Automated weather bot
 - Meta: Automation
 - Text: "An n8n workflow connected to a weather API that fetches and sends forecasts on its own. Built in two weeks and shared on LinkedIn."
 - Tags: n8n, Cloudflare Workers, Telegram Bot API, Automation
 - Link: https://github.com/OussEmabouchahwa/weather_bot.py ("Read the code ↗"). Runs as a Telegram bot on Cloudflare Workers (screenshot `projects/weather-bot.jpg`); the n8n workflow is the first version.
 
-### P/03 LampeOnline
+### P/04 LampeOnline
 - Meta: E-commerce · 3D
 - Text: "A lighting e-commerce store for Tunisia (prices in TND) with an interactive 3D showroom, a product viewer with live colour-temperature control, wishlist, slide-over cart and a checkout with cash on delivery."
 - Tags: TypeScript, Three.js, React Three Fiber, E-commerce
 - Link: https://github.com/OussEmabouchahwa/e-commerce-LampeOnline-
 
-### P/04 Antigravity Kit Builder
+### P/05 Antigravity Kit Builder
 - Meta: Developer tooling · Python · Playwright · Mermaid
 - Text: "A reusable AI-agent skill that turns a project brief into a complete, verified kit for an AI coding IDE: master prompt, README, design system, architecture with decision records, security model, rules and workflows."
 - Tags: Python, Playwright, System design, Security, Design systems

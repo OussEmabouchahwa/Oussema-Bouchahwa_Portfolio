@@ -7,7 +7,7 @@ export const sections: Section[] = [
     track: "V1",
     title: "Things I",
     italic: "built",
-    note: "4 projects · more on GitHub ↗",
+    note: "5 projects · more on GitHub ↗",
   },
   {
     id: "media",

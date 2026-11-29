@@ -27,7 +27,7 @@ export default function HomePage() {
   const contactSec = sections.find((s) => s.id === "contact")!;
 
   const featureProject = projects[0];
-  const cardProjects = projects.slice(1, 4);
+  const cardProjects = projects.slice(1);
 
   return (
     <>

@@ -1,137 +1,122 @@
 # Content (source of truth)
 
-Every word on the site comes from here. If something is missing, leave a visible placeholder (dashed underline, class `todo`) and list it in your report. Never invent facts.
+Every fact on the site comes from here. The words live in `src/content/` as `{ fr, en }` pairs; French is the default page (`/`), English is `/en`, and both carry the same content. If something is missing, it stays missing and goes in the report. Never invent facts.
 
 ## Identity
 - Name: Oussema Bouchahwa
-- Monogram: "ob" (Instrument Serif italic)
 - Location: Sfax, Tunisia
-- Availability chip: "Open to alternance, CIVP and junior roles"
+- Status: "Ouvert à l'alternance, au CIVP et aux postes junior" / "Open to alternance, CIVP and junior roles"
 - Email: oussema.bouchahwa@ipsas.tn
 - LinkedIn: https://www.linkedin.com/in/bouchahwa-oussema-0216b3264/
 - GitHub: https://github.com/OussEmabouchahwa
-- CV: `public/assets/cv/Oussema-Bouchahwa-CV.pdf`
-- Phone: not shown on the public site.
+- CV: not on the site (`public/assets/cv/` is empty; the old « Download CV » link was broken and is removed).
+- Phone / WhatsApp: not shown. Missing: number and permission to show it.
+- Instagram: missing URL.
 
 ## Hero
-- Kicker: "● Open to alternance, CIVP and junior roles" · "Sfax, Tunisia"
-- H1: "I build software & cut *films.*" (only "films." in serif italic, tape color)
-- Lede: "Full-stack developer and software engineering student. I ship web and mobile apps, connect APIs and automate workflows with AI. Then I pick up a camera and edit the story."
-- Buttons: "See selected work" (→ #work), "Watch the showreel" (→ #media)
-- 3D stack: poster slot, showreel slot, app screenshot slot, code card: `const me = { stack: "MERN", craft: ["code", "film"] }`
-
-## Stats
-| Value | Label |
-| --- | --- |
-| 1.5 yrs | In-company development |
-| 3 | Companies worked with |
-| 124 | Public GitHub repositories (update from GitHub when it changes) |
-| 2 | Crafts: code and film |
+- Name as the H1.
+- Role: "Développeur full-stack et monteur vidéo" / "Full-stack developer and video editor"
+- Phrase: "Élève ingénieur à Sfax. Je code des apps web, mobiles et des agents IA, et je monte leurs vidéos." / "Engineering student in Sfax. I code web and mobile apps and AI agents, and I edit their videos."
+- Buttons: « Voir mes projets » (→ #code), « Me contacter » (→ #contact).
+- Monitor: the showreel (`assets/video/showreel.mp4` + `.jpg`, 1920×1080, 01:30), a 90 s cut from the reels and the Route Insolite promo, 3-up vertical panels.
 
 ## Sections and timecodes
-| Id | Timecode | Track | Title (italic word) | Right note |
-| --- | --- | --- | --- | --- |
-| work | 00:01:00:00 | V1 | Things I *built* | 5 projects · more on GitHub ↗ |
-| media | 00:02:00:00 | V2 | Video, posters *& stills* | Premiere Pro · After Effects · Photoshop |
-| experience | 00:03:00:00 | V3 | Time on the *job* | ~1.5 years across 3 companies |
-| stack | 00:04:00:00 | – | Tools I *reach for* | Grouped by where they sit |
-| about | 00:05:00:00 | – | Behind the *camera* | Sfax, Tunisia |
-| contact | 00:06:00:00 | – | Let's make something that *ships.* | – |
+| Id | Track | Timecode | FR title | EN title | Bar label |
+| --- | --- | --- | --- | --- | --- |
+| top | V1 | 00:00:00:00 | (hero) | (hero) | Showreel |
+| proof | V1 | 00:00:30:00 | Déjà en entreprise | Already on the job | Preuves / Proof |
+| code | V2 | 00:01:00:00 | Ce que je code | What I code | Code |
+| video | V3 | 00:02:00:00 | Ce que je monte | What I edit | Montage / Editing |
+| ai | V4 | 00:03:00:00 | IA et automatisation | AI and automation | IA / AI |
+| path | V5 | 00:04:00:00 | Parcours et outils | Path and tools | Parcours / Path |
+| contact | V6 | 00:05:00:00 | Écrivez-moi. | Write to me. | Contact |
 
-## Projects (order: automation first)
-### P/01 WhatsApp clinic assistant (demo, feature)
-- Meta: AI agent · Demo · Derja · French · Arabic
-- Text: "A demo of a WhatsApp assistant for a doctor's office. Patients book, move or cancel appointments in Derja, French or Arabic, by text or voice. The doctor gets a morning briefing and gives orders in plain words. The agenda, reminders and alerts run in the demo code; the chat replies are scripted, and it is not connected to a real WhatsApp number or agenda yet."
-- Wording rule: always say "demo"; never claim it runs for a real clinic.
-- Facts: **3** languages · **4** flows (booking, reminders, doctor's orders, emergencies) · **190** emergencies go to the SAMU and the doctor is alerted, no medical advice
-- Tags: AI agents, Conversation design, Scheduling, Safety rules
-- Link: https://oussemabouchahwa.github.io/bo-studio/ ("See BO Studio ↗"). The demo artifact itself is private.
-- Screen bar: "Cabinet Dr Demo / agenda" · "demo · sample patients"
+The sequence ends at 00:05:30:00.
+
+## Proof
+- **1,5 an / 1.5 years** of development inside companies, across three: Route Insolite 12 months, LeadRTech 6, Viss Tunisie 1.
+- **120+** public projects on GitHub (139 public repositories on 2026-12-02; the brief asks for "120+").
+
+## Code: featured rushes (in this order)
+Facts come from each repository README.
+
+### R01 Nizam · Flutter mobile app · github.com/OussEmabouchahwa/life-app
+- One daily planner for a Tunisian student: classes, prayer, study, training, food and work, in one day view.
+- Did: timetable loaded from the faculty export; prayer times calculated on the phone, offline, within one minute of the Aladhan API; an event overlapping a prayer is flagged with a one-tap fix; 34 passing tests; Android, iOS and web.
+- Stack: Flutter, Dart, Riverpod, go_router. Capture: `assets/sites/site-04.jpg`.
+
+### R02 Gmail AI Assistant · github.com/OussEmabouchahwa/Gmail-AI-Assistant
+- Reads Gmail, asks Gemini which emails matter, sends a digest on Telegram in Tunisian Derja.
+- Did: 3 urgency levels (newsletters and promotions ignored); 6 Telegram commands; daily digest at 7 AM Tunisia time with no server; email content treated as untrusted, plain list if Gemini fails.
+- Stack: Apps Script, Gemini API, Telegram Bot API. Capture: `assets/projects/gmail-ai-assistant.jpg` (emails blurred).
+
+### R03 Marlow & Reed · e-comerce-ten-rust.vercel.app
+- Front end of a leather footwear store, live on Vercel.
+- Did: catalogue with colour swatches, wishlist and sale prices; slide-over cart with quantities, subtotal and free-shipping threshold; newsletter sign-up with email validation.
+- Stack: Next.js, TypeScript, Tailwind CSS, Motion. Capture: `assets/sites/site-01.jpg`.
+- To confirm: whether Marlow & Reed is a personal project or for a client (the site does not say either).
+
+### R04 Weather bot · github.com/OussEmabouchahwa/weather_bot.py
+- Fetches the weather and sends forecasts on its own. Made in two weeks, shared on LinkedIn.
+- Did: first version an n8n workflow on a weather API; current version a Telegram bot on Cloudflare Workers.
+- Stack: n8n, Cloudflare Workers, Telegram Bot API. Capture: `assets/projects/weather-bot.jpg` (account ID hidden).
+
+## Code: short list ("Aussi sur GitHub")
+| Project | One line | Stack | Repo |
+| --- | --- | --- | --- |
+| LampeOnline | Lighting store for Tunisia (TND), 3D showroom, colour-temperature control, cash on delivery | TypeScript, Three.js, React Three Fiber | e-commerce-LampeOnline- |
+| EduPulse | Learning platform: admin, teacher and student spaces, courses, real-time messaging | Symfony 7, Tailwind CSS, Mercure | eduplus |
+| Masrouf | Expense tracker: transactions, budgets per category, reports, savings rate across accounts | React, Express, PostgreSQL, Prisma | Expense-Tracker-Web-Application |
+| Antigravity Kit Builder | AI-agent skill that turns a brief into a verified kit for an AI coding IDE | Python, Playwright, Mermaid | Antigravity-Kit-Builder |
+
+## Editing
+- Tools note: Premiere Pro · After Effects · Photoshop.
+- Reels (9:16, play muted on hover or tap): 01 Podcast reel 00:53, 02 Podcast reel 01:26, 03 Décoration Djerba · plafond 00:14, 04 Décoration Djerba · rideaux 00:17, 05 Route Insolite reel 01:18, 06 Route Insolite reel 00:14. Décoration Djerba also trades as Yara Rideaux.
+- Route Insolite campaign: promo video (478×850, vertical) + 2 photos cropped from the agency posters. Text: shooting, cutting the promo, photos and posters. Locations: not given.
+- Posters: 8 designs (4:5) in the 3D ring: DJ Siiva event, DJ Siiva birthday, Eid Mubarak (Club Ambassadeurs VESOS TN | IPSAS), deer artwork, 3 Route Insolite posters, 1 Route Insolite chapter poster. Designs, not portraits.
+
+## AI and automation
+### WhatsApp assistant for a doctor's office (demo)
+- Always called « Démo » / "Demo"; never claim it runs for a real clinic.
+- Text: patients book, move or cancel in Derja, French or Arabic, by text or voice; the doctor gets a morning briefing and gives orders in plain words; agenda, reminders and alerts run in the demo code; chat replies are scripted; not connected to a real WhatsApp number or agenda yet.
+- Facts: **3** languages · **4** flows (booking, reminders, doctor's orders, emergencies) · **190** emergencies go to the SAMU and the doctor is alerted, no medical advice.
+- Link: https://oussemabouchahwa.github.io/bo-studio/ (the demo itself is private). Capture: `assets/projects/clinic-assistant.jpg`.
 - Known gap (from the demo report): blocking a slot that has appointments says other times are proposed, but nothing is sent.
+- "My other automations" links back to Gmail AI Assistant and Weather bot.
 
-### P/02 Gmail AI Assistant
-- Meta: Automation · Google Apps Script · Gemini · Telegram
-- Text: "A serverless AI agent that reads Gmail, uses Gemini to pick out the emails that matter and sends a digest on Telegram in Tunisian Derja. Email content is treated as untrusted data, and it falls back to a plain list if Gemini fails."
-- Facts (from the repo README): **3** urgency levels · **6** Telegram commands · **7 AM** daily digest, Tunisia time
-- Tags: Apps Script, Gemini API, Telegram Bot API, Prompt-injection defence
-- Link: https://github.com/OussEmabouchahwa/Gmail-AI-Assistant ("Read the code ↗")
-- Screen bar: "Gmail-AI-Assistant / Code.gs" · "polling Telegram every minute"
-
-### P/03 Automated weather bot
-- Meta: Automation
-- Text: "An n8n workflow connected to a weather API that fetches and sends forecasts on its own. Built in two weeks and shared on LinkedIn."
-- Tags: n8n, Cloudflare Workers, Telegram Bot API, Automation
-- Link: https://github.com/OussEmabouchahwa/weather_bot.py ("Read the code ↗"). Runs as a Telegram bot on Cloudflare Workers (screenshot `projects/weather-bot.jpg`); the n8n workflow is the first version.
-
-### P/04 LampeOnline
-- Meta: E-commerce · 3D
-- Text: "A lighting e-commerce store for Tunisia (prices in TND) with an interactive 3D showroom, a product viewer with live colour-temperature control, wishlist, slide-over cart and a checkout with cash on delivery."
-- Tags: TypeScript, Three.js, React Three Fiber, E-commerce
-- Link: https://github.com/OussEmabouchahwa/e-commerce-LampeOnline-
-
-### P/05 Antigravity Kit Builder
-- Meta: Developer tooling · Python · Playwright · Mermaid
-- Text: "A reusable AI-agent skill that turns a project brief into a complete, verified kit for an AI coding IDE: master prompt, README, design system, architecture with decision records, security model, rules and workflows."
-- Tags: Python, Playwright, System design, Security, Design systems
-- Link: https://github.com/OussEmabouchahwa/Antigravity-Kit-Builder. Screenshot: the GitHub README page (dark theme).
-
-### More sites
-Name · domain, screenshot `sites/site-0N.jpg` (taken from each repository README):
-1. Marlow & Reed · e-comerce-ten-rust.vercel.app
-2. EduPulse · github.com/OussEmabouchahwa/eduplus
-3. Masrouf (expense tracker) · github.com/OussEmabouchahwa/Expense-Tracker-Web-Application
-4. Nizam (Flutter daily planner for students: timetable, prayer times computed offline, study, grades, training, food) · github.com/OussEmabouchahwa/life-app
-
-Removed from the page on 2026-11-22: Student Management System (no repository or screenshot) and "LMS & Expense Tracker specs" (replaced by the real repositories above).
-
-## Media
-- Showreel (90 s cut from the reels and the Route Insolite promo, 3-up vertical panels, title and end cards): label "SHOWREEL 2026 · 01:30", side title "Ninety seconds of the edits I'm proudest of.", text "Travel promos, social reels and motion pieces. I handle the whole chain: shooting, cutting, color and motion graphics.", roles Edit/Premiere Pro, Motion/After Effects, Stills/Photoshop.
-- Reels: 6 vertical (9:16). 01-02 podcast edits, 03-04 for Décoration Djerba (ceilings, curtains; also trades as Yara Rideaux), 05-06 Route Insolite.
-- Route Insolite travel campaign: promo video (vertical, shown contained) + 2 photos cropped from the agency posters (locations TODO).
-- Poster wall: 8 posters (4:5), 3D ring: DJ Siiva event, DJ Siiva birthday, Eid Mubarak (Club Ambassadeurs VESOS TN | IPSAS), deer artwork, 3 Route Insolite posters, 1 Route Insolite chapter poster. Posters are designs made by Oussema, not portraits.
-
-## Experience (durations only, no dates)
-| Track | Company | Role | Duration | Points |
+## Path
+| Track | Company | Role (EN) | Months | Points (EN) |
 | --- | --- | --- | --- | --- |
-| V1 | Route Insolite, travel agency | Full-stack developer & visual creator | 12 months | Built a complete multi-destination reservation management system (React, SQL). Shot client photography and edited promotional travel videos. Directed visual assets for digital campaigns. |
-| V2 | LeadRTech, Sfax | Software engineering intern | 6 months | Developed full-stack web applications. Optimised SQL queries on PostgreSQL. Worked inside the team's development workflow. |
-| V3 | Viss Tunisie, Sfax | Mobile & software intern | 1 month | Built a mobile application with Flutter. Implemented client UIs in an agile team. Integrated REST APIs. |
+| V1 | Route Insolite, Sfax | Full-stack developer & visual creator | 12 | Complete multi-destination reservation management system (React, SQL). Client photography and promotional travel videos. Visual direction for digital campaigns. |
+| V2 | LeadRTech, Sfax | Software engineering intern | 6 | Full-stack web applications. SQL query optimisation on PostgreSQL. Team development workflow. |
+| V3 | Viss Tunisie, Sfax | Mobile & software intern | 1 | Flutter mobile application. Client UIs in an agile team. REST API integration. |
 
-Track scale: 0 to 12 months. Clip width = months / 12. Note under tracks: "Clip length = time spent in each role."
+Durations only, no dates. Clip width = months / 12.
 
-## Stack
-| Group | Sub | Items |
-| --- | --- | --- |
-| Frontend | web interfaces | JavaScript, TypeScript, React, Angular, Tailwind CSS, HTML, CSS |
-| Backend | APIs and services | Node.js, Express, Python, Symfony (PHP), Spring Boot (Java), REST APIs |
-| Data | databases | PostgreSQL, MySQL, MongoDB, SQLite, MariaDB, SQL Server |
-| Mobile | apps | Flutter, Ionic |
-| Automation & AI | workflows and agents | n8n, AI-assisted development, Prompt engineering, Postman |
-| Quality | tests and security | Playwright, Automated API tests, OWASP Top 10, WCAG, Git, GitHub Actions |
-| Film & design | the other craft | Premiere Pro, After Effects, Photoshop, Photography |
+Tools: Frontend (JavaScript, TypeScript, React, Angular, Tailwind CSS, HTML, CSS) · Backend (Node.js, Express, Python, Symfony, Spring Boot, REST APIs) · Data (PostgreSQL, MySQL, MongoDB, SQLite, MariaDB, SQL Server) · Mobile (Flutter, Ionic) · AI & automation (n8n, AI-assisted development, Prompt engineering, Postman) · Quality (Playwright, automated API tests, OWASP Top 10, WCAG, Git, GitHub Actions) · Film & design (Premiere Pro, After Effects, Photoshop, Photography).
 
-## About
-- P1: "I'm **Oussema**, a software engineering student at IPSAS in Sfax. I write code that has to work in real companies: booking systems, internal tools, mobile apps and the automations that tie them together."
-- P2: "I also edit video and design visuals, so I care about how a product looks and feels as much as how it runs. Right now I'm going deep on **AI agents and automation**, and I'm looking for a team where I can build tools people use every day."
+About: software engineering student at IPSAS, Sfax; writes code for real companies (booking systems, internal tools, mobile apps, automations); edits video and designs visuals; going deep on AI agents and automation; looking for a team. Portrait: `assets/about/portrait.jpg`.
 - Education: Engineering cycle, Computer Science · IPSAS, Sfax · 2nd year. Bachelor's in Computer Science (MDW) · ISET Jerba · 2025.
-- Languages: Arabic (Native), English (B2), French (B1).
-- Certificates (DataCamp, PDFs in `assets/certs/`): AI Engineer for Developers Associate (Jun 2026), SQL Associate (Apr 2026), Introduction to Git (Jun 2026), Introduction to DAX in Power BI, AI-Assisted Coding for Developers, Intermediate SQL (Feb 2026), Intermediate Java, Introduction to Object-Oriented Programming in Java, Introduction to Java (Jan 2026), Introduction to SQL (Nov 2025).
+- Languages: Arabic (native), English (B2), French (B1).
+- Certificates (DataCamp, PDFs in `assets/certs/`): AI Engineer for Developers Associate (2026-06), SQL Associate (2026-04), Introduction to Git (2026-06), Introduction to DAX in Power BI (2026-02), AI-Assisted Coding for Developers (2026-02), Intermediate SQL (2026-02), Intermediate Java (2026-01), Introduction to OOP in Java (2026-01), Introduction to Java (2026-01), Introduction to SQL (2025-11).
+
+## Contact
+- Lead: « Alternance, CIVP, poste junior ou un projet à monter : un e-mail suffit. »
+- Email with a Copy button; LinkedIn; GitHub. « Me contacter » is always visible in the bottom bar.
 
 ## Footer
-"© 2026 Oussema Bouchahwa · Sfax, Tunisia" · "Final cut v1.0 · 25 fps"
+"© 2026 Oussema Bouchahwa · Sfax, Tunisie · montage final v2.0 · 25 i/s" / "… final cut v2.0 · 25 fps"
 
-## Media slots (file names)
-| Slot | Path in `public/` | Size |
-| --- | --- | --- |
-| Hero poster | assets/posters/poster-hero.jpg | 1080×1350 |
-| Showreel | assets/video/showreel.mp4 + showreel.jpg | 1920×1080 |
-| Hero app shot | assets/projects/hero-app.jpg | 1600×1000 |
-| Feature | assets/projects/antigravity-kit-builder.jpg | 1600×1000 |
-| Cards | assets/projects/weather-bot.jpg, lampe-online.jpg, antigravity-kit-builder.jpg | 1600×1000 |
-| Sites | assets/sites/site-01..04.jpg | 1600×1000 |
-| Reels | assets/reels/reel-01..04.mp4 + .jpg | 1080×1920 |
-| Promo | assets/video/route-insolite-promo.mp4 + .jpg | 16:9 |
-| Photos | assets/photos/photo-01.jpg, photo-02.jpg | 1080×1350 |
-| Posters | assets/posters/poster-01..08.jpg | 1080×1350 |
-| Portrait | assets/about/portrait.jpg | 1080×1350 |
-| CV | assets/cv/Oussema-Bouchahwa-CV.pdf | – |
+## Media slots in use
+| Slot | Path in `public/` |
+| --- | --- |
+| Showreel | assets/video/showreel.mp4 + .jpg |
+| Rushes | assets/sites/site-04.jpg, assets/projects/gmail-ai-assistant.jpg, assets/sites/site-01.jpg, assets/projects/weather-bot.jpg |
+| AI demo | assets/projects/clinic-assistant.jpg |
+| Reels | assets/reels/reel-01..06.mp4 + .jpg |
+| Promo | assets/video/route-insolite-promo.mp4 + .jpg |
+| Photos | assets/photos/photo-01.jpg, photo-02.jpg |
+| Posters | assets/posters/poster-01..08.jpg |
+| Portrait | assets/about/portrait.jpg |
+
+No longer shown (files kept): poster-hero.jpg, hero-app.jpg, lampe-online.jpg, antigravity-kit-builder.jpg, site-02.jpg, site-03.jpg.

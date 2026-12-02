@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import styles from "./Reel.module.css";
 
@@ -49,11 +50,14 @@ export function Reel({ id, src, poster, title, duration, labels }: ReelProps) {
         onPointerEnter={() => hoverRef.current && play()}
         onPointerLeave={() => hoverRef.current && pause()}
       >
+        {/* A lazy image instead of the video poster attribute, which would load all six at once. */}
+        {poster ? (
+          <Image className={styles.poster} src={poster} alt="" fill sizes="(max-width: 719px) 58vw, 220px" />
+        ) : null}
         <video
           ref={videoRef}
-          className={styles.video}
+          className={`${styles.video} ${playing ? styles.live : ""}`}
           src={src}
-          poster={poster}
           muted
           loop
           playsInline

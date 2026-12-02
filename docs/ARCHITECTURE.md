@@ -16,51 +16,63 @@ Fast static page, real content, media that can be added without touching code, e
 ```
 src/
   app/
-    layout.tsx        fonts, metadata, JSON-LD Person, body
-    page.tsx          composes sections in order
-    globals.css       tokens, reset, base type
-    opengraph-image.tsx
+    (fr)/layout.tsx page.tsx opengraph-image.tsx      French at "/" (html lang="fr")
+    (en)/en/layout.tsx page.tsx opengraph-image.tsx   English at "/en" (html lang="en")
+    globals.css       tokens, reset, base type, .btn
+    robots.ts  sitemap.ts (both locales, hreflang alternates)
   components/
-    Nav/  NavTimecode/ (client)
-    Hero/  HeroStack3D/ (client)  SequenceBar/ (client)  Stats/
-    SectionHeader/
+    Document/         <html> shell shared by both root layouts (fonts, JSON-LD)
+    Portfolio/        composes the page for one locale, in brief order
+    Nav/  Timeline/ (client)
+    Hero/  HeroMonitor/ (client)  SectionHeader/
+    Proof/  CodeSection/  VideoSection/  Reel/ (client)  PosterRing/ (client)
+    AiSection/  PathSection/  Contact/ + CopyEmail/ (client)  Footer/
     MediaSlot/  VideoSlot/
-    ProjectFeature/  ProjectCard/  MoreSites/
-    Showreel/  Reels/  Promo/  PosterRing/ (client)
-    ExperienceTracks/  JobList/
-    StackList/  About/  Contact/  CopyEmail/ (client)  Footer/
   content/
-    types.ts  profile.ts  projects.ts  media.ts  experience.ts  stack.ts  sections.ts
+    i18n.ts           Locale, L = { fr, en }, t(), tx(), formatMonth(), homePath
+    types.ts  ui.ts (interface words)  profile.ts  projects.ts  media.ts
+    experience.ts  stack.ts  sections.ts
   lib/
-    timecode.ts       secondsToTimecode(sec, fps=25), computed from Math.round(sec * fps) total frames
+    timecode.ts       secondsToTimecode(sec, fps=25), from Math.round(sec * fps) total frames
+    sequence.ts       timecodeToSeconds(), sequence end (00:05:30:00)
     ring.ts           ringRadius(width, n, extra=0.35)
     assets.ts         assetExists(path) via fs at build time (server only)
-public/assets/        posters video reels photos projects sites about cv
+    metadata.ts       per-locale Metadata and JSON-LD Person
+    fonts.ts  og.tsx  site.ts
+scripts/screenshots.mjs  captures fr/en at 1440, 768, 390 from a running `next start -p 3100`
+public/assets/        posters video reels photos projects sites about certs
 tests/e2e/            *.spec.ts
 ```
 
+## Languages
+- Multiple root layouts through route groups, so each page has the right `lang` with static rendering and no middleware.
+- Every visible string is a `{ fr, en }` pair (`L`). Components take a `locale` prop and call `t()`. Proper nouns (tool names, company names) stay plain strings.
+- A unit test walks all content and fails if either language is empty.
+
 ## Data model (src/content/types.ts)
 ```ts
-type Media = { kind: 'image' | 'video'; file: string; poster?: string; hint: string; ratio: `${number}/${number}`; label?: string; alt?: string };
-type Project = { id: string; index: string; title: string; meta: string[]; text: string; tags: string[]; facts?: { value: string; label: string }[]; link: { label: string; href: string } | null; media: Media; featured?: boolean };
-type Job = { track: 'V1' | 'V2' | 'V3'; company: string; place: string; role: string; months: number; points: string[]; color: 'tape' | 'steel' | 'sage' };
-type Section = { id: string; timecode: string; track?: string; title: string; italic: string; note?: string };
+type L = { fr: string; en: string };
+type Media = { kind: 'image' | 'video'; file: string; poster?: string; hint: string; ratio: `${number}/${number}`; label?: string; alt?: L; fit?: 'cover' | 'contain' };
+type Rush = { id: string; title: string; kind: L; text: L; did: L[]; stack: string[]; link: { label: L; href: string }; media: Media };
+type ShortProject = { id: string; title: string; text: L; stack: string[]; link: { label: L; href: string } };
+type AiDemo = { id: string; title: L; badge: L; text: L; facts: { value: string; label: L }[]; stack: string[]; link: …; media: Media };
+type Job = { track: 'V1' | 'V2' | 'V3'; company: string; place: string; role: L; months: number; points: L[] };
+type Section = { id: string; timecode: string; track: string; title: L; short: L };
 ```
 
 ## Rendering
-- Everything is a server component except: NavTimecode, HeroStack3D, SequenceBar, PosterRing, CopyEmail (`'use client'`, small, no libraries).
-- `MediaSlot` (server) calls `assetExists()` at build time: file present → `next/image` (images) or `<video preload="none" poster controls muted playsInline>`; missing → placeholder markup. No runtime 404s.
-- Images: `next/image` with explicit sizes, `loading="lazy"` except the hero.
-- Fonts: `next/font/google` (self-hosted at build, no layout shift).
+- Server components except five small clients: Timeline, HeroMonitor, Reel, PosterRing, CopyEmail. No libraries.
+- `MediaSlot` / `VideoSlot` / Hero / VideoSection call `assetExists()` at build time: file present → image, video or client player; missing → placeholder. No runtime 404s.
+- Images: `next/image` with explicit sizes, lazy.
 
 ## Client behaviour
-- Scroll: one passive listener, `requestAnimationFrame` throttle, updates nav timecode, progress bar and playhead.
-- Sequence clips: `flex-grow` from each section's real height, recomputed on resize.
-- Pointer parallax only for `(pointer: fine)` and no reduced motion.
-- Ring: `requestAnimationFrame`, paused when off screen (IntersectionObserver) or hovered.
+- Timeline: one passive scroll listener with `requestAnimationFrame`, a `ResizeObserver` on `body` to re-measure sections. The read line runs from the top to the bottom of the viewport as the page scrolls, so section N starts exactly when the playhead enters clip N. Clip `flex-grow` = section height (with a minimum width); pointer drag with capture maps x back to a scroll position; links are `draggable={false}` so the browser does not start a link drag.
+- HeroMonitor: IntersectionObserver plays when visible, pauses when not; timecode from `video.currentTime` on rAF while playing.
+- Reel: hover play only for `(hover: hover) and (pointer: fine)` without reduced motion; a window event keeps one reel playing.
+- Ring: `requestAnimationFrame`, paused when off screen or hovered.
 
 ## SEO
-Metadata title "Oussema Bouchahwa · Full-stack developer & video creator", description, canonical, Open Graph image (generated), JSON-LD `Person` with name, jobTitle, address Sfax TN, sameAs LinkedIn and GitHub. `robots.txt` and `sitemap.xml`.
+Per locale: title, description (the hero phrase), canonical, `hreflang` alternates (fr, en, x-default), Open Graph image (generated per locale), JSON-LD `Person` with name, localized jobTitle, address Sfax TN, sameAs LinkedIn and GitHub. `robots.txt` and `sitemap.xml` list both pages.
 
 ## Security (static site)
 - No forms, no secrets, no API routes.
@@ -69,7 +81,7 @@ Metadata title "Oussema Bouchahwa · Full-stack developer & video creator", desc
 - Email shown as text plus copy button (no mailto dependency).
 
 ## Performance budget
-- First-load JS for `/` under 100 KB gzip.
-- LCP under 2.5 s on mobile (hero text is the LCP, not media).
+- First-load JS for `/` under 100 KB gzip. Currently 115 kB: the shared Next/React baseline alone is 103 kB, so the page adds ~12 kB.
+- LCP under 2.5 s on mobile (the hero name is the LCP; the showreel poster is a small JPG and the video starts loading only after hydration).
 - Videos: never preload; each file under 15 MB; posters as JPG/WebP under 250 KB.
 - Lighthouse mobile ≥ 95 in all four categories.

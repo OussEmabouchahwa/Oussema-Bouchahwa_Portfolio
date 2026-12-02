@@ -12,12 +12,22 @@
   background: var(--raised);
 }
 
+.poster,
 .video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* The video stays invisible until it plays, so the lazy poster shows through. */
+.video {
+  opacity: 0;
+}
+
+.video.live {
+  opacity: 1;
 }
 
 .toggle {

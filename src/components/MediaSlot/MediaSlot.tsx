@@ -1,10 +1,12 @@
 import Image from "next/image";
 import { assetExists } from "@/lib/assets";
 import type { Media } from "@/content/types";
+import { t, type Locale } from "@/content/i18n";
 import styles from "./MediaSlot.module.css";
 
 type MediaSlotProps = {
   media: Media;
+  locale: Locale;
   className?: string;
   style?: React.CSSProperties;
   priority?: boolean;
@@ -13,6 +15,7 @@ type MediaSlotProps = {
 
 export function MediaSlot({
   media,
+  locale,
   className = "",
   style,
   priority = false,
@@ -29,7 +32,7 @@ export function MediaSlot({
       {isFilled ? (
         <Image
           src={src}
-          alt={media.alt || media.hint}
+          alt={media.alt ? t(media.alt, locale) : media.hint}
           fill
           priority={priority}
           sizes={sizes}

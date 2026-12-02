@@ -1,47 +1,50 @@
-.container {
-  max-width: 44em;
+.grid {
+  display: grid;
+  gap: 48px;
 }
 
-.heading {
-  font-size: clamp(2rem, 4.4vw, 3.5rem);
-  line-height: 1.05;
-  letter-spacing: -0.035em;
-  font-weight: 500;
-  margin-bottom: 28px;
-  color: var(--fg);
+.lead {
+  font-size: var(--step-2);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  max-width: 24em;
+  margin-bottom: 32px;
 }
 
-.italic {
-  font-family: var(--font-instrument-serif), Georgia, serif;
-  font-weight: 400;
-  color: var(--tape);
-  letter-spacing: -0.01em;
+.links {
+  border-top: 1px solid var(--line);
+  align-self: end;
 }
 
-.ctas {
+.link {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 28px;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
 }
 
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 14px 20px;
-  border-radius: var(--radius-btn);
+.linkName {
+  font-size: var(--step-2);
   font-weight: 500;
-  font-size: 0.9375rem;
-  text-decoration: none;
-  border: 1px solid var(--line-2);
-  color: var(--fg);
-  background: transparent;
-  cursor: pointer;
-  transition: background 0.2s, border-color 0.2s;
+  letter-spacing: -0.02em;
 }
 
-.btn:hover {
-  border-color: var(--fg-3);
-  background: var(--panel);
+.link:hover .linkName {
+  color: var(--tape);
+}
+
+.linkDetail {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--fg-3);
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 80px;
+  }
 }

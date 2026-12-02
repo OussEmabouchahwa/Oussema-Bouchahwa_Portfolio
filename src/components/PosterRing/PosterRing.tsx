@@ -9,9 +9,10 @@ const STEP_ANGLE = 360 / TOTAL_POSTERS;
 
 type PosterRingProps = {
   children: ReactNode;
+  labels: { title: string; note: string; prev: string; next: string };
 };
 
-export function PosterRing({ children }: PosterRingProps) {
+export function PosterRing({ children, labels }: PosterRingProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const ringRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -123,8 +124,8 @@ export function PosterRing({ children }: PosterRingProps) {
     <div className={styles.container}>
       <div className={styles.headerRow}>
         <div>
-          <h4 className={styles.title}>Poster collection · 3D cylinder</h4>
-          <p className={styles.subtitle}>8 posters · drag or use arrows · auto-turns when idle</p>
+          <h3 className={styles.title}>{labels.title}</h3>
+          <p className={styles.subtitle}>{labels.note}</p>
         </div>
 
         <div className={styles.controls}>
@@ -137,7 +138,7 @@ export function PosterRing({ children }: PosterRingProps) {
               type="button"
               className={styles.ringBtn}
               onClick={() => go(-1)}
-              aria-label="Previous poster"
+              aria-label={labels.prev}
             >
               ←
             </button>
@@ -146,7 +147,7 @@ export function PosterRing({ children }: PosterRingProps) {
               type="button"
               className={styles.ringBtn}
               onClick={() => go(1)}
-              aria-label="Next poster"
+              aria-label={labels.next}
             >
               →
             </button>

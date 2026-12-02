@@ -1,50 +1,44 @@
-import { CopyEmail } from "./CopyEmail/CopyEmail";
+import { SectionHeader } from "@/components/SectionHeader/SectionHeader";
+import { t, type Locale } from "@/content/i18n";
 import { profile } from "@/content/profile";
+import { sectionById } from "@/content/sections";
+import { ui } from "@/content/ui";
+import { CopyEmail } from "./CopyEmail/CopyEmail";
 import styles from "./Contact.module.css";
 
-export function Contact() {
-  const cvHref = profile.cvPath.startsWith("/") ? profile.cvPath : `/${profile.cvPath}`;
+type ContactProps = { locale: Locale };
 
+export function Contact({ locale }: ContactProps) {
+  const links = [
+    { label: "LinkedIn", href: profile.linkedin, detail: "in/bouchahwa-oussema" },
+    { label: "GitHub", href: profile.github, detail: "OussEmabouchahwa" },
+  ];
   return (
-    <div className={styles.container}>
-      <h3 className={styles.heading}>
-        Let&apos;s build software, cut a film, or talk about an{" "}
-        <em className={styles.italic}>alternance.</em>
-      </h3>
-
-      <CopyEmail email={profile.email} />
-
-      <div className={styles.ctas}>
-        <a
-          href={profile.linkedin}
-          className={styles.btn}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span>LinkedIn</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-
-        <a
-          href={profile.github}
-          className={styles.btn}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span>GitHub</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-
-        <a
-          href={cvHref}
-          className={styles.btn}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span>Download CV (PDF)</span>
-          <span aria-hidden="true">↓</span>
-        </a>
+    <section id="contact" className="wrap section" aria-labelledby="h-contact">
+      <SectionHeader section={sectionById("contact")} locale={locale} />
+      <div className={styles.grid}>
+        <div>
+          <p className={styles.lead}>{t(ui.contact.lead, locale)}</p>
+          <CopyEmail
+            email={profile.email}
+            labels={{
+              copy: t(ui.contact.copy, locale),
+              copied: t(ui.contact.copied, locale),
+              failed: t(ui.contact.copyFailed, locale),
+            }}
+          />
+        </div>
+        <ul className={styles.links}>
+          {links.map((link) => (
+            <li key={link.label}>
+              <a href={link.href} target="_blank" rel="noopener noreferrer" className={styles.link}>
+                <span className={styles.linkName}>{link.label} ↗</span>
+                <span className={styles.linkDetail}>{link.detail}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
-    </div>
+    </section>
   );
 }

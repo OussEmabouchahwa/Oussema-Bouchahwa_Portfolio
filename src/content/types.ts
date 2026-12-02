@@ -1,3 +1,5 @@
+import type { L } from "./i18n";
+
 export type Media = {
   kind: "image" | "video";
   file: string;
@@ -5,29 +7,43 @@ export type Media = {
   hint: string;
   ratio: `${number}/${number}`;
   label?: string;
-  alt?: string;
+  alt?: L;
   fit?: "cover" | "contain";
 };
 
-export type Project = {
+export type Link = { label: L; href: string };
+
+/** A featured code project, shown as a "rush": big capture, what I did, stack, link. */
+export type Rush = {
   id: string;
-  index: string;
   title: string;
-  meta: string[];
-  text: string;
-  tags: string[];
-  facts?: { value: string; label: string }[];
-  link: { label: string; href: string; isTodo?: boolean } | null;
+  kind: L;
+  text: L;
+  did: L[];
+  stack: string[];
+  link: Link;
   media: Media;
-  featured?: boolean;
-  screenBar?: { file: string; status: string };
 };
 
-export type ShippedSite = {
+/** One line of the short project list. */
+export type ShortProject = {
   id: string;
-  name: string;
-  domain: string;
-  isTodo: boolean;
+  title: string;
+  text: L;
+  stack: string[];
+  link: Link;
+};
+
+export type Fact = { value: string; label: L };
+
+export type AiDemo = {
+  id: string;
+  title: L;
+  badge: L;
+  text: L;
+  facts: Fact[];
+  stack: string[];
+  link: Link;
   media: Media;
 };
 
@@ -35,76 +51,62 @@ export type Job = {
   track: "V1" | "V2" | "V3";
   company: string;
   place: string;
-  role: string;
+  role: L;
   months: number;
-  points: string[];
-  color: "tape" | "steel" | "sage";
+  points: L[];
 };
 
 export type Section = {
   id: string;
   timecode: string;
-  track?: string;
-  title: string;
-  italic: string;
-  note?: string;
+  track: string;
+  title: L;
+  /** Short name used on the timeline clips. */
+  short: L;
 };
 
 export type StackCategory = {
-  group: string;
-  sub: string;
-  items: string[];
+  group: L;
+  items: (string | L)[];
 };
 
 export type ReelItem = {
   id: string;
-  title: string;
+  title: L;
   duration: string;
-  isTodo: boolean;
   media: Media;
 };
 
 export type PosterItem = {
   id: string;
-  title: string;
   media: Media;
 };
 
+export type Certificate = { name: string; issuer: string; month: string; file: string };
+
 export type Profile = {
   name: string;
-  monogram: string;
-  location: string;
-  availabilityChip: string;
+  location: L;
   email: string;
   linkedin: string;
   github: string;
-  cvPath: string;
   hero: {
-    kickerBadge: string;
-    kickerLocation: string;
-    h1Main: string;
-    h1Italic: string;
-    lede: string;
-    workCta: string;
-    mediaCta: string;
-    codeSnippet: string;
-    layers: {
-      poster: Media;
-      showreel: Media;
-      heroApp: Media;
-    };
+    role: L;
+    phrase: L;
+    status: L;
   };
-  stats: { value: string; label: string }[];
+  proof: {
+    years: L;
+    yearsLabel: L;
+    repos: string;
+    reposLabel: L;
+  };
   about: {
-    p1: string;
-    p2: string;
+    bio: L[];
     portrait: Media;
-    education: { degree: string; institution: string; detail: string }[];
-    languages: { name: string; level: string }[];
-    certificates: { name: string; issuer: string; date: string; file: string }[];
+    education: { degree: L; institution: string; detail: L }[];
+    languages: { name: L; level: L }[];
+    certificates: Certificate[];
   };
-  footer: {
-    copyright: string;
-    edition: string;
-  };
+  footer: L;
 };

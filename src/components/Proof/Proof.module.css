@@ -1,0 +1,83 @@
+.grid {
+  display: grid;
+  gap: 56px;
+}
+
+.big {
+  font-size: clamp(4.5rem, 13vw, 11rem);
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.label {
+  margin-top: 16px;
+  font-size: var(--step-1);
+  color: var(--fg-2);
+  max-width: 22em;
+}
+
+.lane {
+  display: flex;
+  gap: 3px;
+  height: 14px;
+  margin-top: 32px;
+}
+
+.segment {
+  flex: 1 1 0;
+  min-width: 6px;
+  background: var(--clip);
+  border: 1px solid var(--fg-3);
+  border-radius: 3px;
+}
+
+.segment:first-child {
+  background: var(--tape);
+  border-color: var(--tape);
+}
+
+.legend {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--fg-2);
+  font-size: 0.9375rem;
+}
+
+.company {
+  color: var(--fg);
+}
+
+.repos {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.repos .label {
+  margin-bottom: 20px;
+}
+
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 64px;
+    align-items: start;
+  }
+
+  .repos {
+    padding-left: 48px;
+    border-left: 1px solid var(--line);
+  }
+}

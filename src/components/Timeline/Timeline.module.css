@@ -1,0 +1,153 @@
+.bar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 50;
+  height: calc(var(--bar-h) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--bg);
+  border-top: 1px solid var(--line-2);
+}
+
+.inner {
+  height: var(--bar-h);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sequence {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tc {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: var(--tape);
+  line-height: 1;
+}
+
+.rec {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tape);
+}
+
+.track {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  display: flex;
+  gap: 2px;
+  height: 28px;
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+}
+
+.clip {
+  flex: 1 1 0;
+  min-width: 18px;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  background: var(--clip);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-tag);
+  color: var(--fg-2);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  cursor: inherit;
+  -webkit-user-drag: none;
+}
+
+.clip[aria-current="location"] {
+  color: var(--fg);
+  border-color: var(--fg-3);
+}
+
+.clipLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.playhead {
+  position: absolute;
+  top: -6px;
+  bottom: -2px;
+  left: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--tape);
+  pointer-events: none;
+}
+
+.playhead::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -4px;
+  width: 10px;
+  height: 6px;
+  background: var(--tape);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.contact {
+  flex: none;
+  min-height: 40px;
+  padding: 10px 16px;
+}
+
+@media (min-width: 720px) {
+  .sequence {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .tc {
+    font-size: 0.8125rem;
+    min-width: 116px;
+  }
+}
+
+.current {
+  color: var(--fg);
+  font-family: var(--font-sans);
+}
+
+/* Phones: clip names are too narrow to read, so the active one sits next to the timecode. */
+@media (max-width: 719px) {
+  .clipLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 720px) {
+  .current {
+    display: none;
+  }
+
+  .clip {
+    min-width: 44px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .clip {
+    min-width: 76px;
+  }
+}

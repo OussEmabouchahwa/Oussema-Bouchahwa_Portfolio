@@ -1,10 +1,10 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-test.describe("Accessibility (axe)", () => {
+for (const path of ["/", "/en"]) test.describe(`Accessibility (axe) ${path}`, () => {
   test("zero serious or critical WCAG 2.1 AA violations", async ({ page }) => {
-    await page.goto("/");
-    await page.waitForLoadState("networkidle");
+    await page.goto(path);
+    await page.waitForLoadState("load");
 
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
@@ -32,7 +32,7 @@ test.describe("Accessibility (axe)", () => {
     page,
   }) => {
     await page.goto("/");
-    await page.waitForLoadState("networkidle");
+    await page.waitForLoadState("load");
 
     // Tab through the first 10 focusable elements, verify each has an outline
     for (let i = 0; i < 10; i++) {

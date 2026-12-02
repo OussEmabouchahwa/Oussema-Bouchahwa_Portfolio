@@ -1,9 +1,9 @@
 import { test, expect } from "@playwright/test";
 
 test.describe("Responsive layout and horizontal overflow check", () => {
-  test("ensures no horizontal overflow and captures screenshots", async ({ page }, testInfo) => {
-    await page.goto("/");
-    await page.waitForLoadState("networkidle");
+  for (const path of ["/", "/en"]) test(`no horizontal overflow on ${path}, with screenshots`, async ({ page }) => {
+    await page.goto(path);
+    await page.waitForLoadState("load");
 
     const viewport = page.viewportSize();
     const width = viewport?.width ?? 0;
@@ -31,7 +31,7 @@ test.describe("Responsive layout and horizontal overflow check", () => {
     expect(overflowInfo.docWidth <= overflowInfo.winWidth).toBe(true);
 
     await page.screenshot({
-      path: `tests/screenshots/viewport-${width}.png`,
+      path: `tests/screenshots/viewport-${path === "/" ? "fr" : "en"}-${width}.png`,
       fullPage: true,
     });
   });

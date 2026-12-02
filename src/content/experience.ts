@@ -1,45 +1,40 @@
 import type { Job } from "./types";
 
-export const experienceNote = "Clip length = time spent in each role.";
-
 export const jobs: Job[] = [
   {
     track: "V1",
-    company: "Route Insolite, travel agency",
-    place: "Sfax / Tunisia",
-    role: "Full-stack developer & visual creator",
+    company: "Route Insolite",
+    place: "Sfax",
+    role: { fr: "Développeur full-stack et créateur visuel", en: "Full-stack developer & visual creator" },
     months: 12,
-    color: "tape",
     points: [
-      "Built a complete multi-destination reservation management system (React, SQL).",
-      "Shot client photography and edited promotional travel videos.",
-      "Directed visual assets for digital campaigns.",
+      { fr: "Système complet de gestion des réservations multi-destinations (React, SQL).", en: "Built a complete multi-destination reservation management system (React, SQL)." },
+      { fr: "Photos clients et montage des vidéos promotionnelles de voyage.", en: "Shot client photography and edited promotional travel videos." },
+      { fr: "Direction des visuels des campagnes digitales.", en: "Directed visual assets for digital campaigns." },
     ],
   },
   {
     track: "V2",
-    company: "LeadRTech, Sfax",
+    company: "LeadRTech",
     place: "Sfax",
-    role: "Software engineering intern",
+    role: { fr: "Stagiaire ingénieur logiciel", en: "Software engineering intern" },
     months: 6,
-    color: "steel",
     points: [
-      "Developed full-stack web applications.",
-      "Optimised SQL queries on PostgreSQL.",
-      "Worked inside the team's development workflow.",
+      { fr: "Développement d'applications web full-stack.", en: "Developed full-stack web applications." },
+      { fr: "Optimisation de requêtes SQL sur PostgreSQL.", en: "Optimised SQL queries on PostgreSQL." },
+      { fr: "Travail dans le flux de développement de l'équipe.", en: "Worked inside the team's development workflow." },
     ],
   },
   {
     track: "V3",
-    company: "Viss Tunisie, Sfax",
+    company: "Viss Tunisie",
     place: "Sfax",
-    role: "Mobile & software intern",
+    role: { fr: "Stagiaire mobile et logiciel", en: "Mobile & software intern" },
     months: 1,
-    color: "sage",
     points: [
-      "Built a mobile application with Flutter.",
-      "Implemented client UIs in an agile team.",
-      "Integrated REST APIs.",
+      { fr: "Application mobile en Flutter.", en: "Built a mobile application with Flutter." },
+      { fr: "Interfaces client dans une équipe agile.", en: "Implemented client UIs in an agile team." },
+      { fr: "Intégration d'API REST.", en: "Integrated REST APIs." },
     ],
   },
 ];

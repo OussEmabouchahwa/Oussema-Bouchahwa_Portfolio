@@ -1,31 +1,52 @@
+/* 60 / 30 / 10: graphite ground, warm-white text and lines, one amber accent. */
 :root {
+  /* 60: ground and surfaces */
   --bg: #0E1013;
   --panel: #14171B;
   --raised: #1A1E23;
+  --clip: #22272D;
+  /* 30: text and lines */
   --line: #252A30;
-  --line-2: #363C44;
+  --line-2: #626A74;
   --fg: #ECEAE5;
   --fg-2: #A9AEB5;
-  --fg-3: #80878F;
+  --fg-3: #8A9098;
+  /* 10: the single accent (playhead, record light, primary action) */
   --tape: #F2B33D;
+  --tape-hover: #FFC55A;
   --tape-ink: #16110A;
-  --steel: #7DA7D3;
-  --sage: #93BE9C;
+  --scrim: #0E1013D9;
+  --shadow: #000000BB;
 
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --step--2: 0.75rem;
   --step--1: 0.8125rem;
   --step-0: 1rem;
   --step-1: 1.1875rem;
   --step-2: 1.5rem;
   --step-3: 2rem;
-  --h2: clamp(2.25rem, 5vw, 4rem);
-  --h1: clamp(3rem, 8.2vw, 7.25rem);
+  --h2: clamp(2.5rem, 6.4vw, 5.5rem);
+  --display: clamp(3.4rem, 9.6vw, 10rem);
 
   --radius-tag: 4px;
   --radius-btn: 6px;
   --radius-slot: 8px;
   --radius-panel: 12px;
 
+  --gutter: max(16px, env(safe-area-inset-left, 0px));
+  --bar-h: 64px;
+  --section-pad: clamp(72px, 10vw, 136px);
+
   color-scheme: dark;
+}
+
+@media (min-width: 720px) {
+  :root {
+    --gutter: max(40px, env(safe-area-inset-left, 0px));
+    --bar-h: 56px;
+  }
 }
 
 * {
@@ -33,35 +54,20 @@
 }
 
 html {
-  scroll-behavior: smooth;
   overflow-x: hidden;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+  scroll-padding-bottom: var(--bar-h);
 }
 
 body {
   background: var(--bg);
   color: var(--fg);
-  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-sans);
   font-size: var(--step-0);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
   margin: 0;
-  padding: 0;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0 0 auto;
-  height: env(safe-area-inset-top, 0px);
-  z-index: 60;
-  background: var(--bg);
+  padding: 0 0 var(--bar-h);
 }
 
 a {
@@ -75,42 +81,100 @@ a {
   border-radius: 4px;
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   margin: 0;
   font-weight: 500;
   text-wrap: balance;
 }
 
-p {
+p,
+ul,
+ol {
   margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
 }
 
 .wrap {
   max-width: 1360px;
   margin-inline: auto;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-inline: var(--gutter);
 }
 
-@media (min-width: 720px) {
-  .wrap {
-    padding-left: max(40px, env(safe-area-inset-left, 0px));
-    padding-right: max(40px, env(safe-area-inset-right, 0px));
-  }
+.section {
+  padding-block: var(--section-pad);
+  border-top: 1px solid var(--line);
 }
 
 .mono {
-  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: var(--step--1);
-  letter-spacing: 0.01em;
 }
 
 .tc {
-  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
-.todo {
-  color: var(--fg-3);
-  border-bottom: 1px dashed var(--fg-3);
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Buttons: primary is tape, secondary is an outline. Verb-first labels. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 12px 20px;
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--line-2);
+  background: transparent;
+  color: var(--fg);
+  font: 500 0.9375rem/1.2 var(--font-sans);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  border-color: var(--fg-3);
+}
+
+.btn-primary {
+  background: var(--tape);
+  border-color: var(--tape);
+  color: var(--tape-ink);
+}
+
+.btn-primary:hover {
+  background: var(--tape-hover);
+  border-color: var(--tape-hover);
+}
+
+.text-link {
+  color: var(--fg);
+  border-bottom: 1px solid var(--line-2);
+  padding-bottom: 2px;
+}
+
+.text-link:hover {
+  border-color: var(--tape);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }

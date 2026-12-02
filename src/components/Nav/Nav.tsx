@@ -1,35 +1,53 @@
+import { homePath, locales, t, type Locale } from "@/content/i18n";
 import { profile } from "@/content/profile";
 import { sections } from "@/content/sections";
-import { NavTimecode } from "./NavTimecode/NavTimecode";
+import { ui } from "@/content/ui";
 import styles from "./Nav.module.css";
 
-export function Nav() {
+type NavProps = { locale: Locale };
+
+export function Nav({ locale }: NavProps) {
+  const links = sections.filter((s) => s.id !== "top");
   return (
-    <header className={styles.header} id="top">
-      <div className={`wrap ${styles.navWrap}`}>
+    <header className={styles.header}>
+      <a href="#main" className={styles.skip}>
+        {t(ui.skip, locale)}
+      </a>
+      <div className={`wrap ${styles.bar}`}>
         <a href="#top" className={styles.brand}>
-          <span className={styles.mark} aria-hidden="true">
-            {profile.monogram}
-          </span>
-          <span className={styles.brandName}>{profile.name}</span>
+          <span className={styles.rec} aria-hidden="true" />
+          {profile.name}
         </a>
 
-        <nav aria-label="Primary navigation">
+        <nav aria-label={t(ui.mainNav, locale)} className={styles.nav}>
           <ul className={styles.links}>
-            {sections.map((section) => {
-              const label = section.id.charAt(0).toUpperCase() + section.id.slice(1);
-              return (
-                <li key={section.id}>
-                  <a href={`#${section.id}`} className={styles.link}>
-                    {label}
-                  </a>
-                </li>
-              );
-            })}
+            {links.map((s) => (
+              <li key={s.id}>
+                <a href={`#${s.id}`} className={styles.link}>
+                  {t(s.short, locale)}
+                </a>
+              </li>
+            ))}
           </ul>
         </nav>
 
-        <NavTimecode />
+        <nav aria-label={t(ui.language, locale)}>
+          <ul className={styles.langs}>
+            {locales.map((l) => (
+              <li key={l}>
+                <a
+                  href={homePath[l]}
+                  hrefLang={l}
+                  lang={l}
+                  aria-current={l === locale ? "page" : undefined}
+                  className={styles.lang}
+                >
+                  {l.toUpperCase()}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </header>
   );

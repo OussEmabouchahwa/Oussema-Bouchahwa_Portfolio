@@ -1,5 +1,5 @@
 .container {
-  margin-top: 72px;
+  margin-top: clamp(64px, 8vw, 112px);
 }
 
 .headerRow {
@@ -12,16 +12,13 @@
 }
 
 .title {
-  font-size: 1rem;
-  font-weight: 500;
-  color: var(--fg-2);
+  font-size: var(--step-3);
+  letter-spacing: -0.03em;
 }
 
 .subtitle {
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 0.75rem;
-  color: var(--fg-3);
-  margin-top: 4px;
+  color: var(--fg-2);
+  margin-top: 6px;
 }
 
 .controls {
@@ -44,8 +41,8 @@
 }
 
 .ringBtn {
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border-radius: var(--radius-btn);
   border: 1px solid var(--line-2);
   background: var(--panel);
@@ -93,7 +90,7 @@
 
 .posterSlot {
   border-radius: var(--radius-btn);
-  box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.9);
+  box-shadow: 0 40px 60px -30px var(--shadow);
 }
 
 @media (max-width: 600px) {

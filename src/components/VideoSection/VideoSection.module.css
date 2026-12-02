@@ -1,0 +1,104 @@
+.reelsHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 24px;
+  margin-bottom: 20px;
+}
+
+.h3 {
+  font-size: var(--step-3);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.hint {
+  color: var(--fg-2);
+}
+
+.hover {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hover {
+    display: inline;
+  }
+
+  .tap {
+    display: none;
+  }
+}
+
+/* Phones: a filmstrip that scrolls sideways inside itself; the page never does. */
+.reels {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 58%;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 12px;
+  margin-inline: calc(-1 * var(--gutter));
+  padding-inline: var(--gutter);
+  scroll-padding-inline: var(--gutter);
+}
+
+.reels > li {
+  scroll-snap-align: start;
+  min-width: 0;
+}
+
+.back {
+  margin-top: 20px;
+}
+
+.campaign {
+  display: grid;
+  gap: 24px;
+  margin-top: clamp(64px, 8vw, 112px);
+}
+
+.campaignText {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.lead {
+  color: var(--fg-2);
+  font-size: var(--step-1);
+  max-width: 24em;
+}
+
+/* Equal heights: each column's share matches its media ratio (9:16, 4:5, 4:5). */
+.campaignMedia {
+  display: grid;
+  grid-template-columns: 0.5625fr 0.8fr 0.8fr;
+  gap: 10px;
+  align-items: start;
+}
+
+@media (min-width: 720px) {
+  .reels {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+    gap: 20px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .reels {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .campaign {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+    gap: 48px;
+  }
+}

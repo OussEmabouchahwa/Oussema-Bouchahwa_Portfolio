@@ -1,86 +1,91 @@
 import { describe, expect, it } from "vitest";
-import { projects, shippedSites } from "./projects";
+import { aiDemo, rushes, shortList } from "./projects";
 import { jobs } from "./experience";
 import { sections } from "./sections";
-import { showreelData, reels, campaignData, posters } from "./media";
+import { showreel, reels, campaign, posters } from "./media";
 import { profile } from "./profile";
+import { ui } from "./ui";
+import { stackCategories } from "./stack";
+import { timecodeToSeconds } from "@/lib/sequence";
 import type { Media } from "./types";
 
-describe("Content Model & Integrity", () => {
-  it("ensures every project has required fields and unique IDs", () => {
-    const ids = new Set<string>();
-    for (const project of projects) {
-      expect(project.id).toBeTruthy();
-      expect(ids.has(project.id)).toBe(false);
-      ids.add(project.id);
+/** Walks any content value and returns every { fr, en } pair in it. */
+function localized(value: unknown, out: { fr: string; en: string }[] = []) {
+  if (Array.isArray(value)) value.forEach((v) => localized(v, out));
+  else if (value && typeof value === "object") {
+    const obj = value as Record<string, unknown>;
+    if (typeof obj.fr === "string" && typeof obj.en === "string") out.push({ fr: obj.fr, en: obj.en });
+    else Object.values(obj).forEach((v) => localized(v, out));
+  }
+  return out;
+}
 
-      expect(project.title).toBeTruthy();
-      expect(project.text).toBeTruthy();
-      expect(project.tags.length).toBeGreaterThan(0);
-      expect(project.media).toBeTruthy();
-      expect(project.media.file).toMatch(/^assets\//);
+describe("Content model", () => {
+  it("has the four featured rushes in brief order, each complete", () => {
+    expect(rushes.map((r) => r.id)).toEqual(["nizam", "gmail-ai-assistant", "marlow-reed", "weather-bot"]);
+    for (const r of rushes) {
+      expect(r.did.length).toBeGreaterThan(0);
+      expect(r.stack.length).toBeGreaterThan(0);
+      expect(r.link.href).toMatch(/^https:\/\//);
     }
   });
 
-  it("ensures all media slots have unique file paths starting with assets/", () => {
-    // Unique media slots declared across the site per docs/CONTENT.md table
-    const declaredSlots: Media[] = [
-      profile.hero.layers.poster,
-      profile.hero.layers.heroApp,
+  it("keeps project ids unique across rushes, short list and the AI demo", () => {
+    const ids = [...rushes, ...shortList, aiDemo].map((p) => p.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it("gives every media slot a unique path under assets/", () => {
+    const slots: Media[] = [
       profile.about.portrait,
-      ...projects.map((p) => p.media),
-      ...shippedSites.map((s) => s.media),
-      showreelData.media,
+      aiDemo.media,
+      ...rushes.map((r) => r.media),
+      showreel.media,
       ...reels.map((r) => r.media),
-      campaignData.promo,
-      ...campaignData.photos,
+      campaign.promo,
+      ...campaign.photos,
       ...posters.map((p) => p.media),
     ];
+    const paths = slots.map((m) => m.file);
+    paths.forEach((p) => expect(p).toMatch(/^assets\//));
+    expect(new Set(paths).size).toBe(paths.length);
+  });
 
-    const paths = new Set<string>();
-    for (const media of declaredSlots) {
-      expect(media.file).toMatch(/^assets\//);
-      expect(paths.has(media.file)).toBe(false);
-      paths.add(media.file);
+  it("keeps jobs at 12, 6 and 1 months", () => {
+    expect(jobs.map((j) => j.months)).toEqual([12, 6, 1]);
+  });
+
+  it("always calls the clinic assistant a demo", () => {
+    expect(aiDemo.badge.fr).toBe("Démo");
+    expect(aiDemo.text.fr.toLowerCase()).toContain("démo");
+    expect(aiDemo.text.en.toLowerCase()).toContain("demo");
+  });
+
+  it("lists certificates with unique PDF files under assets/certs/", () => {
+    const files = profile.about.certificates.map((c) => c.file);
+    files.forEach((f) => expect(f).toMatch(/^assets\/certs\/.+\.pdf$/));
+    expect(new Set(files).size).toBe(files.length);
+  });
+
+  it("has unique section ids, increasing timecodes and the brief order", () => {
+    expect(sections.map((s) => s.id)).toEqual(["top", "proof", "code", "video", "ai", "path", "contact"]);
+    const seconds = sections.map((s) => timecodeToSeconds(s.timecode));
+    seconds.slice(1).forEach((s, i) => expect(s).toBeGreaterThan(seconds[i]));
+  });
+
+  it("writes every string in both French and English", () => {
+    const pairs = localized([profile, rushes, shortList, aiDemo, jobs, sections, reels, campaign, posters, ui, stackCategories]);
+    expect(pairs.length).toBeGreaterThan(100);
+    for (const { fr, en } of pairs) {
+      expect(fr.trim()).not.toBe("");
+      expect(en.trim()).not.toBe("");
     }
   });
 
-  it("verifies jobs months are 12, 6, 1 and in correct order", () => {
-    const months = jobs.map((j) => j.months);
-    expect(months).toEqual([12, 6, 1]);
-  });
-
-  it("never describes specification-only projects as built or deployed", () => {
-    for (const project of projects.filter((p) => /spec/i.test(p.title))) {
-      const lower = project.text.toLowerCase();
-      expect(lower).not.toContain("built");
-      expect(lower).not.toContain("deployed");
-    }
-  });
-
-  it("lists certificates with unique files under assets/certs/", () => {
-    const files = new Set<string>();
-    for (const cert of profile.about.certificates) {
-      expect(cert.file).toMatch(/^assets\/certs\/.+\.pdf$/);
-      expect(files.has(cert.file)).toBe(false);
-      files.add(cert.file);
-    }
-  });
-
-  it("verifies section IDs are unique and timecodes increase monotonically", () => {
-    const ids = new Set<string>();
-    let lastSeconds = -1;
-
-    for (const section of sections) {
-      expect(section.id).toBeTruthy();
-      expect(ids.has(section.id)).toBe(false);
-      ids.add(section.id);
-
-      const parts = section.timecode.split(":").map(Number);
-      expect(parts.length).toBe(4);
-      const totalSeconds = parts[0] * 3600 + parts[1] * 60 + parts[2] + parts[3] / 25;
-      expect(totalSeconds).toBeGreaterThan(lastSeconds);
-      lastSeconds = totalSeconds;
+  it("avoids banned words in both languages", () => {
+    const text = JSON.stringify(localized([profile, rushes, shortList, aiDemo, ui])).toLowerCase();
+    for (const word of ["passionate", "passionné", "ninja", "rockstar", "cutting-edge", "seamless", "leverage"]) {
+      expect(text).not.toContain(word);
     }
   });
 });

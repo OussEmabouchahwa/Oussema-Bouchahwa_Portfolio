@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test";
 test.describe("3D Poster Ring", () => {
   test("arrows cycle the poster counter forward and backward", async ({ page }) => {
     await page.goto("/");
-    await page.waitForLoadState("networkidle");
+    await page.waitForLoadState("load");
 
     // Scroll the ring stage into view before interacting
     const nextBtn = page.locator("#next");
@@ -26,7 +26,7 @@ test.describe("3D Poster Ring", () => {
   test("respects prefers-reduced-motion: reduce without auto-turning", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
-    await page.waitForLoadState("networkidle");
+    await page.waitForLoadState("load");
 
     // Scroll ring into view to trigger IntersectionObserver (inView = true)
     const ring = page.locator("#ring");

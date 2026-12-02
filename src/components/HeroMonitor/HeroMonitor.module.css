@@ -1,0 +1,138 @@
+.monitor {
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-panel);
+  background: var(--panel);
+  overflow: hidden;
+}
+
+.screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--bg);
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.chip {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 9px;
+  border-radius: var(--radius-tag);
+  background: var(--scrim);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--fg);
+  pointer-events: none;
+}
+
+.rec,
+.recOn {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--fg-3);
+}
+
+.recOn {
+  background: var(--tape);
+}
+
+.transport {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-top: 1px solid var(--line);
+}
+
+.ctrl {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-btn);
+  background: transparent;
+  color: var(--fg);
+  cursor: pointer;
+}
+
+.ctrl:hover {
+  border-color: var(--fg-3);
+}
+
+.ctrl svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.tc {
+  font-size: 0.875rem;
+  color: var(--tape);
+}
+
+.total {
+  font-size: 0.75rem;
+  color: var(--fg-3);
+}
+
+.seek {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  margin: 0;
+  background: transparent;
+  accent-color: var(--tape);
+  cursor: ew-resize;
+}
+
+.seek::-webkit-slider-runnable-track {
+  height: 4px;
+  background: var(--line-2);
+  border-radius: 2px;
+}
+
+.seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 4px;
+  height: 20px;
+  margin-top: -8px;
+  border-radius: 1px;
+  background: var(--tape);
+}
+
+.seek::-moz-range-track {
+  height: 4px;
+  background: var(--line-2);
+  border-radius: 2px;
+}
+
+.seek::-moz-range-thumb {
+  width: 4px;
+  height: 20px;
+  border: 0;
+  border-radius: 1px;
+  background: var(--tape);
+}
+
+@media (max-width: 559px) {
+  .total {
+    display: none;
+  }
+}

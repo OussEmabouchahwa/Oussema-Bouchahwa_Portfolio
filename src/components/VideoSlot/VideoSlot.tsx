@@ -1,13 +1,15 @@
 import { assetExists } from "@/lib/assets";
 import type { Media } from "@/content/types";
+import { t, type Locale } from "@/content/i18n";
 import styles from "./VideoSlot.module.css";
 
 type VideoSlotProps = {
   media: Media;
+  locale: Locale;
   className?: string;
 };
 
-export function VideoSlot({ media, className = "" }: VideoSlotProps) {
+export function VideoSlot({ media, locale, className = "" }: VideoSlotProps) {
   const isFilled = assetExists(media.file);
   const src = media.file.startsWith("/") ? media.file : `/${media.file}`;
   const posterSrc = media.poster
@@ -30,7 +32,7 @@ export function VideoSlot({ media, className = "" }: VideoSlotProps) {
           playsInline
           preload="none"
           className={`${styles.video} ${media.fit === "contain" ? styles.contain : ""}`}
-          aria-label={media.alt || media.hint}
+          aria-label={media.alt ? t(media.alt, locale) : media.hint}
         />
       ) : (
         <>

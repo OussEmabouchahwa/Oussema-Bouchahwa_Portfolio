@@ -1,0 +1,156 @@
+.rushes {
+  display: grid;
+  gap: clamp(64px, 9vw, 120px);
+}
+
+.rush {
+  display: grid;
+  gap: 24px;
+}
+
+.capture {
+  min-width: 0;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.kind {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--fg-2);
+}
+
+.kind :global(.tc) {
+  color: var(--tape);
+  margin-right: 8px;
+}
+
+.title {
+  font-size: clamp(2rem, 4.4vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.text {
+  font-size: var(--step-1);
+  line-height: 1.5;
+  color: var(--fg);
+  max-width: 30em;
+}
+
+.sub {
+  margin-top: 6px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--fg-2);
+}
+
+.did {
+  display: grid;
+  gap: 8px;
+  max-width: 34em;
+}
+
+.did li {
+  position: relative;
+  padding-left: 20px;
+  color: var(--fg-2);
+}
+
+.did li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.75em;
+  width: 10px;
+  height: 1px;
+  background: var(--fg-3);
+}
+
+.stack {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--fg);
+  padding-top: 12px;
+  margin-bottom: 6px;
+  border-top: 1px solid var(--line);
+  align-self: stretch;
+}
+
+.more {
+  margin-top: clamp(72px, 10vw, 128px);
+}
+
+.moreHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.moreTitle {
+  font-size: var(--step-3);
+  letter-spacing: -0.03em;
+}
+
+.row {
+  border-top: 1px solid var(--line);
+}
+
+.row:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.rowLink {
+  display: grid;
+  gap: 6px;
+  padding: 18px 0;
+}
+
+.rowLink:hover .rowTitle {
+  color: var(--tape);
+}
+
+.rowTitle {
+  font-size: var(--step-1);
+  font-weight: 500;
+}
+
+.rowText {
+  color: var(--fg-2);
+}
+
+.rowStack {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--fg-3);
+}
+
+@media (min-width: 1024px) {
+  .rush {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 48px;
+    align-items: center;
+  }
+
+  .flip {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .flip .capture {
+    order: 2;
+  }
+
+  .rowLink {
+    grid-template-columns: 240px minmax(0, 1fr) 280px;
+    gap: 32px;
+    align-items: baseline;
+  }
+}

@@ -9,13 +9,13 @@ test.describe("Copy Email Interaction", () => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
 
     await page.goto("/#contact");
-    await page.waitForLoadState("networkidle");
+    await page.waitForLoadState("load");
 
     const copyBtn = page.locator("#copy");
     await copyBtn.click();
 
     const feedback = page.locator("#copied");
-    await expect(feedback).toContainText("Copied");
+    await expect(feedback).toContainText("Copié");
 
     const clipboardText = await page.evaluate(() => navigator.clipboard.readText());
     expect(clipboardText).toBe("oussema.bouchahwa@ipsas.tn");

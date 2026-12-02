@@ -1,0 +1,304 @@
+.block + .block {
+  margin-top: clamp(64px, 8vw, 112px);
+}
+
+.h3 {
+  font-size: var(--step-3);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+/* Experience tracks: label column + lane, clip width = months / 12. */
+.tracks {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--panel);
+  padding: 36px 16px 8px;
+}
+
+.ruler {
+  position: absolute;
+  top: 10px;
+  left: 16px;
+  right: 16px;
+  height: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--fg-3);
+}
+
+.ruler span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.ruler span:first-child {
+  transform: none;
+}
+
+.ruler span:last-child {
+  transform: translateX(-100%);
+}
+
+.row {
+  display: grid;
+  gap: 6px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.trackId {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--tape);
+}
+
+.company {
+  font-weight: 500;
+}
+
+.lane {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+}
+
+.clip {
+  flex: none;
+  max-width: 100%;
+  min-width: 10px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  background: var(--clip);
+  border: 1px solid var(--fg-3);
+  border-radius: var(--radius-tag);
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+/* Too short to hold its name (the 1-month clip on phones): the role is listed below. */
+@container (max-width: 64px) {
+  .clipText {
+    display: none;
+  }
+}
+
+.row:first-of-type .clip {
+  border-color: var(--tape);
+}
+
+.clipText {
+  font-size: 0.875rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.duration {
+  flex: none;
+  margin-left: auto;
+  font-size: 0.75rem;
+  color: var(--fg-2);
+}
+
+.note {
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--fg-3);
+}
+
+.jobs {
+  display: grid;
+  gap: 28px;
+  margin-top: 32px;
+}
+
+.jobTitle {
+  font-weight: 500;
+  font-size: var(--step-1);
+}
+
+.jobPlace,
+.jobRole {
+  color: var(--fg-2);
+}
+
+.jobPlace {
+  font-weight: 400;
+}
+
+.jobRole {
+  margin-top: 2px;
+}
+
+.points {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+  color: var(--fg-2);
+  font-size: 0.9375rem;
+}
+
+.points li {
+  padding-left: 14px;
+  border-left: 1px solid var(--line-2);
+}
+
+/* Stack as tracks: one lane per group, tools as clips on it. */
+.stack {
+  border-top: 1px solid var(--line);
+}
+
+.stackRow {
+  display: grid;
+  gap: 10px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.stackHead {
+  font-weight: 500;
+}
+
+.stackLane {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tool {
+  padding: 6px 10px;
+  background: var(--clip);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-tag);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+/* About: portrait + bio + certificates. */
+.about {
+  display: grid;
+  gap: 32px;
+}
+
+.portrait {
+  width: 100%;
+  max-width: 360px;
+}
+
+.bio {
+  min-width: 0;
+}
+
+.bioText {
+  font-size: var(--step-1);
+  line-height: 1.55;
+  max-width: 34em;
+}
+
+.bioText + .bioText {
+  margin-top: 16px;
+  color: var(--fg-2);
+}
+
+.facts {
+  display: grid;
+  gap: 4px;
+  margin: 28px 0 0;
+}
+
+.facts dt {
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--fg-3);
+}
+
+.facts dd {
+  margin: 0;
+  color: var(--fg-2);
+}
+
+.certTitle {
+  margin-top: 28px;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-weight: 400;
+  color: var(--fg-3);
+}
+
+.certs {
+  display: grid;
+  margin-top: 8px;
+}
+
+.cert {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9375rem;
+}
+
+.cert:hover span:first-child {
+  color: var(--tape);
+}
+
+.cert :global(.tc) {
+  flex: none;
+  color: var(--fg-3);
+  font-size: 0.75rem;
+}
+
+@media (min-width: 900px) {
+  .tracks {
+    padding: 36px 20px 8px;
+  }
+
+  .row {
+    grid-template-columns: 200px minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+  }
+
+  .ruler {
+    left: calc(20px + 200px + 16px);
+    right: 20px;
+  }
+
+  .jobs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+  }
+
+  .stackRow {
+    grid-template-columns: 200px minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+  }
+
+  .about {
+    grid-template-columns: 360px minmax(0, 1fr);
+    gap: 64px;
+    align-items: start;
+  }
+
+  .certs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+}

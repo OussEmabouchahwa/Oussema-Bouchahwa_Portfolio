@@ -1,48 +1,18 @@
 import type { Section } from "./types";
 
+/** Page order. Each section is a clip on the sequence; timecodes are where it starts. */
 export const sections: Section[] = [
-  {
-    id: "work",
-    timecode: "00:01:00:00",
-    track: "V1",
-    title: "Things I",
-    italic: "built",
-    note: "5 projects · more on GitHub ↗",
-  },
-  {
-    id: "media",
-    timecode: "00:02:00:00",
-    track: "V2",
-    title: "Video, posters",
-    italic: "& stills",
-    note: "Premiere Pro · After Effects · Photoshop",
-  },
-  {
-    id: "experience",
-    timecode: "00:03:00:00",
-    track: "V3",
-    title: "Time on the",
-    italic: "job",
-    note: "~1.5 years across 3 companies",
-  },
-  {
-    id: "stack",
-    timecode: "00:04:00:00",
-    title: "Tools I",
-    italic: "reach for",
-    note: "Grouped by where they sit",
-  },
-  {
-    id: "about",
-    timecode: "00:05:00:00",
-    title: "Behind the",
-    italic: "camera",
-    note: "Sfax, Tunisia",
-  },
-  {
-    id: "contact",
-    timecode: "00:06:00:00",
-    title: "Let's make something that",
-    italic: "ships.",
-  },
+  { id: "top", timecode: "00:00:00:00", track: "V1", title: { fr: "Showreel", en: "Showreel" }, short: { fr: "Showreel", en: "Showreel" } },
+  { id: "proof", timecode: "00:00:30:00", track: "V1", title: { fr: "Déjà en entreprise", en: "Already on the job" }, short: { fr: "Preuves", en: "Proof" } },
+  { id: "code", timecode: "00:01:00:00", track: "V2", title: { fr: "Ce que je code", en: "What I code" }, short: { fr: "Code", en: "Code" } },
+  { id: "video", timecode: "00:02:00:00", track: "V3", title: { fr: "Ce que je monte", en: "What I edit" }, short: { fr: "Montage", en: "Editing" } },
+  { id: "ai", timecode: "00:03:00:00", track: "V4", title: { fr: "IA et automatisation", en: "AI and automation" }, short: { fr: "IA", en: "AI" } },
+  { id: "path", timecode: "00:04:00:00", track: "V5", title: { fr: "Parcours et outils", en: "Path and tools" }, short: { fr: "Parcours", en: "Path" } },
+  { id: "contact", timecode: "00:05:00:00", track: "V6", title: { fr: "Écrivez-moi.", en: "Write to me." }, short: { fr: "Contact", en: "Contact" } },
 ];
+
+export function sectionById(id: string): Section {
+  const found = sections.find((s) => s.id === id);
+  if (!found) throw new Error(`Unknown section ${id}`);
+  return found;
+}

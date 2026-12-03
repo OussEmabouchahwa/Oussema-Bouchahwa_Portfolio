@@ -158,7 +158,7 @@ export const shortList: ShortProject[] = [
 ];
 
 /** The AI section's main piece. Always called a demo: it does not run for a real clinic. */
-export const aiDemo: AiDemo = {
+const clinicDemo: AiDemo = {
   id: "clinic-whatsapp-assistant",
   title: { fr: "Assistant WhatsApp pour cabinet médical", en: "WhatsApp assistant for a doctor's office" },
   badge: { fr: "Démo", en: "Demo" },
@@ -196,6 +196,48 @@ export const aiDemo: AiDemo = {
     },
   },
 };
+
+const travelDemo: AiDemo = {
+  id: "travel-agency-assistant",
+  title: { fr: "Assistant pour agence de voyage", en: "Assistant for a travel agency" },
+  badge: { fr: "Démo", en: "Demo" },
+  text: {
+    fr: "Une démo d'agent IA pour une agence de voyage. Il interroge le voyageur sur son projet (voyageurs, mois, budget, envies), propose un circuit du catalogue de l'agence avec un programme jour par jour et une première estimation, puis cale un appel avec un conseiller. L'équipe reçoit une fiche par demande et un résumé le matin, et les relances partent toutes seules. Démo web avec une agence fictive, pas encore reliée à WhatsApp ni à Instagram ; les réponses montrées sur la capture ont été rédigées pour la démonstration.",
+    en: "A demo of an AI agent for a travel agency. It asks travellers about their trip (travellers, month, budget, wishes), proposes a tour from the agency's catalogue with a day-by-day plan and a first estimate, then books a call with an advisor. The team gets a card per enquiry and a morning summary, and follow-ups go out on their own. A web demo with an example agency, not yet connected to WhatsApp or Instagram; the replies in the capture were written for the demonstration.",
+  },
+  facts: [
+    {
+      value: "4",
+      label: { fr: "étapes par demande : nouvelle, qualifiée, circuit envoyé, appel calé", en: "stages per enquiry: new, qualified, tour sent, call booked" },
+    },
+    {
+      value: "3",
+      label: { fr: "niveaux d'intérêt pour l'équipe : chaud, tiède, froid", en: "interest levels for the team: hot, warm, cold" },
+    },
+    {
+      value: "0",
+      label: {
+        fr: "réservation ou paiement confirmé par l'agent : il passe la main au conseiller, sans remise inventée ni règle de visa",
+        en: "bookings or payments confirmed by the agent: it hands over to the advisor, with no invented discount and no visa rules",
+      },
+    },
+  ],
+  stack: ["Claude", "AI agents", "Lead qualification", "Follow-ups"],
+  link: { label: { fr: "Voir BO Studio ↗", en: "See BO Studio ↗" }, href: "https://oussemabouchahwa.github.io/bo-studio/" },
+  media: {
+    kind: "image",
+    file: "assets/projects/travel-assistant.jpg",
+    hint: "Drop travel-assistant.jpg · 1600×1000",
+    ratio: "16/10",
+    alt: {
+      fr: "Démo de l'assistant d'agence de voyage : la conversation d'un voyageur avec une estimation de circuit, à côté du tableau des demandes de l'équipe",
+      en: "Travel agency assistant demo: a traveller's chat with a tour estimate, beside the team's board of enquiries",
+    },
+  },
+};
+
+/** AI agent demos, in page order. Both are demos and always say so. */
+export const aiDemos: AiDemo[] = [clinicDemo, travelDemo];
 
 /** Automations shown elsewhere on the page, linked from the AI section. */
 export const automationIds = ["gmail-ai-assistant", "weather-bot"] as const;

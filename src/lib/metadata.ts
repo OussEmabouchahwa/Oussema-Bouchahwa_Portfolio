@@ -4,8 +4,8 @@ import { profile } from "@/content/profile";
 import { siteUrl } from "@/lib/site";
 
 const titles = {
-  fr: "Oussema Bouchahwa · Développeur full-stack et monteur vidéo",
-  en: "Oussema Bouchahwa · Full-stack developer & video editor",
+  fr: "Oussema Bouchahwa · Développeur full-stack et agents IA",
+  en: "Oussema Bouchahwa · Full-stack developer & AI agents",
 };
 
 export function pageMetadata(locale: Locale): Metadata {

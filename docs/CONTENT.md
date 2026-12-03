@@ -15,8 +15,8 @@ Every fact on the site comes from here. The words live in `src/content/` as `{ f
 
 ## Hero
 - Name as the H1.
-- Role: "Développeur full-stack et monteur vidéo" / "Full-stack developer and video editor"
-- Phrase: "Élève ingénieur à Sfax. Je code des apps web, mobiles et des agents IA, et je monte leurs vidéos." / "Engineering student in Sfax. I code web and mobile apps and AI agents, and I edit their videos."
+- Role: "Développeur full-stack · agents IA et automatisation" / "Full-stack developer · AI agents and automation" (2026-12-03: the profile leads with development and AI agents; editing comes second, as asked by Oussema).
+- Phrase: "Élève ingénieur à Sfax. Je code des apps web et mobiles, des agents IA et les automatisations qui les relient. Je monte aussi les vidéos." / "Engineering student in Sfax. I code web and mobile apps, AI agents and the automations that tie them together. I edit the videos too."
 - Buttons: « Voir mes projets » (→ #code), « Me contacter » (→ #contact).
 - Monitor: the showreel (`assets/video/showreel.mp4` + `.jpg`, 1920×1080, 01:30), a 90 s cut from the reels and the Route Insolite promo, 3-up vertical panels.
 
@@ -26,8 +26,8 @@ Every fact on the site comes from here. The words live in `src/content/` as `{ f
 | top | V1 | 00:00:00:00 | (hero) | (hero) | Showreel |
 | proof | V1 | 00:00:30:00 | Déjà en entreprise | Already on the job | Preuves / Proof |
 | code | V2 | 00:01:00:00 | Ce que je code | What I code | Code |
-| video | V3 | 00:02:00:00 | Ce que je monte | What I edit | Montage / Editing |
-| ai | V4 | 00:03:00:00 | IA et automatisation | AI and automation | IA / AI |
+| ai | V3 | 00:02:00:00 | Agents IA et automatisation | AI agents and automation | Agents IA / AI agents |
+| video | V4 | 00:03:00:00 | Ce que je monte | What I edit | Montage / Editing |
 | path | V5 | 00:04:00:00 | Parcours et outils | Path and tools | Parcours / Path |
 | contact | V6 | 00:05:00:00 | Écrivez-moi. | Write to me. | Contact |
 
@@ -82,6 +82,12 @@ Facts come from each repository README.
 - Facts: **3** languages · **4** flows (booking, reminders, doctor's orders, emergencies) · **190** emergencies go to the SAMU and the doctor is alerted, no medical advice.
 - Link: https://oussemabouchahwa.github.io/bo-studio/ (the demo itself is private). Capture: `assets/projects/clinic-assistant.jpg`.
 - Known gap (from the demo report): blocking a slot that has appointments says other times are proposed, but nothing is sent.
+### Travel agency assistant (demo)
+- Always called « Démo » / "Demo". Source: BO Studio `docs/CONTENT.md` and page (project description and the demo's code, read 2026-11-30).
+- Text: asks travellers about their trip (travellers, month, budget, wishes); proposes a tour from the agency's catalogue with a day-by-day plan and a first estimate; books a call with an advisor; the team gets a card per enquiry and a morning summary; follow-ups go out on their own. Web demo with an example agency, not connected to WhatsApp or Instagram; the replies in the capture were written for the demonstration. Runs on Claude.
+- Facts: **4** stages per enquiry (new, qualified, tour sent, call booked, from the demo's board) · **3** interest levels (hot, warm, cold) · **0** bookings or payments confirmed by the agent (it hands over to the advisor, never invents a discount or gives visa rules).
+- Link: BO Studio page (the demo is a private artifact). Capture: `assets/projects/travel-assistant.jpg` (copied from BO Studio; the agency name is cropped away, every traveller and price is an example).
+
 - "My other automations" links back to Gmail AI Assistant and Weather bot.
 
 ## Path
@@ -112,7 +118,7 @@ About: software engineering student at IPSAS, Sfax; writes code for real compani
 | --- | --- |
 | Showreel | assets/video/showreel.mp4 + .jpg |
 | Rushes | assets/sites/site-04.jpg, assets/projects/gmail-ai-assistant.jpg, assets/sites/site-01.jpg, assets/projects/weather-bot.jpg |
-| AI demo | assets/projects/clinic-assistant.jpg |
+| AI demos | assets/projects/clinic-assistant.jpg, assets/projects/travel-assistant.jpg |
 | Reels | assets/reels/reel-01..06.mp4 + .jpg |
 | Promo | assets/video/route-insolite-promo.mp4 + .jpg |
 | Photos | assets/photos/photo-01.jpg, photo-02.jpg |

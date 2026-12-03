@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-const ids = ["proof", "code", "video", "ai", "path", "contact"];
+const ids = ["proof", "code", "ai", "video", "path", "contact"];
 
 for (const [path, lang, sequence] of [
   ["/", "fr", "Séquence de la page"],

@@ -14,7 +14,7 @@ import { ui } from "@/content/ui";
 
 type PortfolioProps = { locale: Locale };
 
-/** The whole page, in brief order. Rendered at "/" (French) and "/en" (English). */
+/** The whole page: code and AI agents first, then editing. Rendered at "/" (French) and "/en" (English). */
 export function Portfolio({ locale }: PortfolioProps) {
   const clips = sections.map((s) => ({ id: s.id, label: t(s.short, locale), timecode: s.timecode }));
   return (
@@ -24,8 +24,8 @@ export function Portfolio({ locale }: PortfolioProps) {
         <Hero locale={locale} />
         <Proof locale={locale} />
         <CodeSection locale={locale} />
-        <VideoSection locale={locale} />
         <AiSection locale={locale} />
+        <VideoSection locale={locale} />
         <PathSection locale={locale} />
         <Contact locale={locale} />
       </main>

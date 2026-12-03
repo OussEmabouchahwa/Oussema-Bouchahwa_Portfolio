@@ -8,12 +8,12 @@ export const profile: Profile = {
   github: "https://github.com/OussEmabouchahwa",
   hero: {
     role: {
-      fr: "Développeur full-stack et monteur vidéo",
-      en: "Full-stack developer and video editor",
+      fr: "Développeur full-stack · agents IA et automatisation",
+      en: "Full-stack developer · AI agents and automation",
     },
     phrase: {
-      fr: "Élève ingénieur à Sfax. Je code des apps web, mobiles et des agents IA, et je monte leurs vidéos.",
-      en: "Engineering student in Sfax. I code web and mobile apps and AI agents, and I edit their videos.",
+      fr: "Élève ingénieur à Sfax. Je code des apps web et mobiles, des agents IA et les automatisations qui les relient. Je monte aussi les vidéos.",
+      en: "Engineering student in Sfax. I code web and mobile apps, AI agents and the automations that tie them together. I edit the videos too.",
     },
     status: {
       fr: "Ouvert à l'alternance, au CIVP et aux postes junior",

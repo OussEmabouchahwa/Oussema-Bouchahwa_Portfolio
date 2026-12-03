@@ -3,8 +3,8 @@
 ## Unit (Vitest) · `src/**/*.test.ts`
 1. `secondsToTimecode(0)` → `00:00:00:00`; `(61.04)` → `00:01:01:01`; `(3599.96)` → `00:59:59:24`; negative input clamps to 0. Computed from total frames.
 2. `ringRadius(200, 8)` equals `100 / tan(π/8) + 70` (rounded).
-3. Content: the four rushes in brief order (Nizam, Gmail AI Assistant, Marlow & Reed, Weather bot), each with "did" points, stack and link; unique project ids; every media path unique and under `assets/`; jobs 12, 6, 1 months; the clinic assistant always says demo; certificates unique under `assets/certs/`.
-4. Sections in brief order with unique ids and increasing timecodes.
+3. Content: the four rushes in brief order (Nizam, Gmail AI Assistant, Marlow & Reed, Weather bot), each with "did" points, stack and link; unique project ids; every media path unique and under `assets/`; jobs 12, 6, 1 months; both AI demos (clinic, travel agency) always say demo; certificates unique under `assets/certs/`.
+4. Sections in page order (top, proof, code, ai, video, path, contact) with unique ids and increasing timecodes.
 5. Every `{ fr, en }` string is filled in both languages; banned words absent in both.
 
 ## End-to-end (Playwright) · `tests/e2e/` · 1440, 768, 390

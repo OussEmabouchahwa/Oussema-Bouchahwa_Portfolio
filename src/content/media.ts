@@ -95,3 +95,13 @@ export const posters: PosterItem[] = posterAlts.map((alt, i) => {
     },
   };
 });
+
+/** Film strip rendered in Blender (blender/film_strip.py): numbered WebP frames, scrubbed by scroll. */
+export const filmStrip = {
+  frames: 72,
+  /** 16:9 for wide screens, a 4:5 centre crop for phones. */
+  wide: { dir: "assets/3d/film/wide", width: 1280, height: 720 },
+  tall: { dir: "assets/3d/film/tall", width: 640, height: 800 },
+  /** Shown before the frames load and with reduced motion. */
+  still: 36,
+};

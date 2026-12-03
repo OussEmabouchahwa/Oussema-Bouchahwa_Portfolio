@@ -49,6 +49,10 @@ export const ui = {
     nextPoster: { fr: "Affiche suivante", en: "Next poster" },
     showreelBack: { fr: "Le showreel complet est en haut de page ↑", en: "The full showreel is at the top ↑" },
     tools: { fr: "Premiere Pro · After Effects · Photoshop", en: "Premiere Pro · After Effects · Photoshop" },
+    film: {
+      fr: "16 images de mon travail sur une pellicule. Faites défiler pour l'avancer image par image. Rendu dans Blender.",
+      en: "16 frames of my work on a film strip. Scroll to advance it frame by frame. Rendered in Blender.",
+    },
   },
   ai: {
     others: { fr: "Mes autres automatisations", en: "My other automations" },

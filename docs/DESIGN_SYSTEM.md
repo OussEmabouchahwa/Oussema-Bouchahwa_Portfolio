@@ -53,8 +53,8 @@ Contrast, measured on `--bg` / `--panel`: fg 15.9 / 15.0, fg-2 8.5 / 8.1, fg-3 5
 | Hero | name + monitor | name full width, monitor 1fr + 280px side column |
 | Proof | « 1,5 an » / « 120+ » | two giant numbers, 12:6:1 lane |
 | Code | the captures | rushes alternate 7/5 and 5/7, then a list |
-| Editing | the reels | 6-up filmstrip (sideways scroll on phones), campaign row, poster ring |
-| AI | the demo capture | full-width capture, then text and facts |
+| AI agents | the demo captures | two demos (clinic, travel agency), each a full-width capture then text and facts; then the automations list |
+| Editing | the film strip, then the reels | pinned 3D film strip scrubbed by scroll, 6-up filmstrip (sideways scroll on phones), campaign row, poster ring |
 | Path | the tracks | experience lanes, tool lanes, portrait + bio |
 | Contact | the email | email large, copy button, link rows |
 
@@ -66,12 +66,14 @@ Contrast, measured on `--bg` / `--panel`: fg 15.9 / 15.0, fg-2 8.5 / 8.1, fg-3 5
 - **Rush**: capture, `R0N` + kind, title, text, « Ce que j'ai fait » list, stack in mono, one outline button.
 - **Reel** (client): 9:16, plays muted on hover with a fine pointer, on tap otherwise; one at a time; real `button` with `aria-pressed`.
 - **Button**: primary = tape fill; secondary = 1px `--line-2` border. 44px min height, verb-first labels.
+- **FilmScrub** (client): Blender-rendered film strip (16 work frames) at full bleed on `--bg`, pinned while the scroll advances it frame by frame; timecode and frame counter in tape, caption below.
 - **MediaSlot / VideoSlot**: aspect ratio box; empty = dashed border, crop marks, « Drop … » hint, path.
 
 ## 3D and motion
-- Poster ring only: n = 8, radius `w/2 / tan(π/n) + 0.35w`, auto-turn 0.08°/frame when visible and not hovered, arrows step 45°, counter « 01 / 08 ».
-- Motion budget: the showreel, hover reels, the ring. No entrance animations, never animate from opacity 0.
-- `prefers-reduced-motion: reduce`: no autoplay, no hover play, no ring auto-turn, no smooth scroll.
+- Pre-rendered 3D only (no WebGL): the film strip in Editing, made in Blender with the page tokens (ground `--bg`, rim light `--tape`).
+- Poster ring: n = 8, radius `w/2 / tan(π/n) + 0.35w`, auto-turn 0.08°/frame when visible and not hovered, arrows step 45°, counter « 01 / 08 ».
+- Motion budget: the showreel, the scroll-driven film strip, hover reels, the ring. No entrance animations, never animate from opacity 0.
+- `prefers-reduced-motion: reduce`: no autoplay, no hover play, no ring auto-turn, no film-strip pinning (still frame), no smooth scroll.
 
 ## Bans
 Decorative gradients, glass, blur, glow, neon, purple or indigo, emoji, icon-in-circle tiles, 3-card icon grids, progress rings and % bars, small uppercase kickers above titles, everything centered, light gray on gray, identical sections, entrance animations on every block, stock photos, lorem ipsum, a second accent.

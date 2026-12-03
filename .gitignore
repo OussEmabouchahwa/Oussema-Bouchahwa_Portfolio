@@ -38,3 +38,7 @@ next-env.d.ts
 
 # Full-page review captures are large; keep them local.
 tests/screenshots/*-full.png
+
+# Blender renders are intermediate; the WebP frames in public/assets/3d are what ships.
+/blender/render/
+/blender/textures/

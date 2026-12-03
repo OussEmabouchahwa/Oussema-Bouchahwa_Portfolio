@@ -1,10 +1,11 @@
+import { FilmScrub } from "@/components/FilmScrub/FilmScrub";
 import { MediaSlot } from "@/components/MediaSlot/MediaSlot";
 import { PosterRing } from "@/components/PosterRing/PosterRing";
 import { Reel } from "@/components/Reel/Reel";
 import { SectionHeader } from "@/components/SectionHeader/SectionHeader";
 import { VideoSlot } from "@/components/VideoSlot/VideoSlot";
 import { t, type Locale } from "@/content/i18n";
-import { campaign, posters, reels } from "@/content/media";
+import { campaign, filmStrip, posters, reels } from "@/content/media";
 import { sectionById } from "@/content/sections";
 import { ui } from "@/content/ui";
 import { assetExists } from "@/lib/assets";
@@ -20,6 +21,8 @@ export function VideoSection({ locale }: VideoSectionProps) {
   return (
     <section id="video" className="wrap section" aria-labelledby="h-video">
       <SectionHeader section={sectionById("video")} locale={locale} aside={t(v.tools, locale)} />
+
+      <FilmScrub {...filmStrip} caption={t(v.film, locale)} />
 
       <div className={styles.reelsHead}>
         <h3 className={styles.h3}>{t(v.reels, locale)}</h3>
